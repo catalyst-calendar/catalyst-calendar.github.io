@@ -1,0 +1,435 @@
+import { useEffect, useMemo, useState } from 'react'
+import {
+  conditionalEvents,
+  defaultWindow,
+  formatLongDate,
+  generateCalendar,
+  iso,
+  monthLabel,
+  parseIso,
+} from './lib/calendar'
+import { loadNotes, loadNotify, loadWatch, saveNotes, saveNotify, saveWatch } from './lib/storage'
+import { TYPE_LABELS, type CatalystEvent, type CatalystType, type Direction } from './types'
+import './App.css'
+
+const ALL_TYPES = Object.keys(TYPE_LABELS) as CatalystType[]
+
+function startOfMonth(date: Date) {
+  return new Date(date.getFullYear(), date.getMonth(), 1)
+}
+
+function daysInMonth(year: number, month: number) {
+  return new Date(year, month + 1, 0).getDate()
+}
+
+export default function App() {
+  const initial = defaultWindow(new Date('2026-12-30T12:00:00'))
+  const [start, setStart] = useState(initial.start)
+  const [end, setEnd] = useState(initial.end)
+  const [cursor, setCursor] = useState(() => startOfMonth(parseIso(initial.start)))
+  const [selectedDate, setSelectedDate] = useState(initial.start)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [query, setQuery] = useState('')
+  const [types, setTypes] = useState<CatalystType[]>(ALL_TYPES.filter((type) => type !== 'conditional'))
+  const [notes, setNotes] = useState<Record<string, string>>({})
+  const [watch, setWatch] = useState<string[]>([])
+  const [notify, setNotify] = useState(false)
+  const [view, setView] = useState<'calendar' | 'list'>('calendar')
+  const [directions, setDirections] = useState<Direction[]>(['buy', 'sell', 'neutral'])
+
+  useEffect(() => {
+    setNotes(loadNotes())
+    setWatch(loadWatch())
+    setNotify(loadNotify())
+  }, [])
+
+  const events = useMemo(() => generateCalendar(start, end), [start, end])
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return events.filter((event) => {
+      if (!types.includes(event.type)) return false
+      if (!directions.includes(event.direction)) return false
+      if (!q) return true
+      const hay = [
+        event.title,
+        event.recommendation,
+        event.analysis,
+        event.direction,
+        event.companies.map((company) => `${company.ticker} ${company.name}`).join(' '),
+      ]
+        .join(' ')
+        .toLowerCase()
+      return hay.includes(q)
+    })
+  }, [events, query, types, directions])
+
+  const byDate = useMemo(() => {
+    const map = new Map<string, CatalystEvent[]>()
+    for (const event of filtered) {
+      const list = map.get(event.date) ?? []
+      list.push(event)
+      map.set(event.date, list)
+    }
+    return map
+  }, [filtered])
+
+  const today = iso(new Date())
+  const todayEvents = filtered.filter((event) => event.date === today)
+  const upcoming = filtered.filter((event) => event.date >= today).slice(0, 8)
+  const selectedEvents = byDate.get(selectedDate) ?? []
+  const selected = filtered.find((event) => event.id === selectedId) ?? selectedEvents[0] ?? null
+  const undated = conditionalEvents().filter(
+    (event) => directions.includes(event.direction) && types.includes(event.type),
+  )
+
+  useEffect(() => {
+    if (!notify || todayEvents.length === 0) return
+    if (!('Notification' in window) || Notification.permission !== 'granted') return
+    const key = `catalyst-notified-${today}`
+    if (sessionStorage.getItem(key)) return
+    const titles = todayEvents.slice(0, 4).map((event) => event.title).join(' · ')
+    new Notification('Catalyst calendar: today', {
+      body: `${todayEvents.length} scheduled event${todayEvents.length === 1 ? '' : 's'}: ${titles}`,
+    })
+    sessionStorage.setItem(key, '1')
+  }, [notify, today, todayEvents])
+
+  function regenerate() {
+    const window = defaultWindow(new Date())
+    setStart(window.start)
+    setEnd(window.end)
+    setCursor(startOfMonth(parseIso(window.start)))
+    setSelectedDate(window.start)
+  }
+
+  function toggleType(type: CatalystType) {
+    setTypes((current) => (current.includes(type) ? current.filter((item) => item !== type) : [...current, type]))
+  }
+
+  function toggleDirection(direction: Direction) {
+    setDirections((current) =>
+      current.includes(direction) ? current.filter((item) => item !== direction) : [...current, direction],
+    )
+  }
+
+  function toggleWatch(id: string) {
+    setWatch((current) => {
+      const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+      saveWatch(next)
+      return next
+    })
+  }
+
+  function updateNote(id: string, value: string) {
+    setNotes((current) => {
+      const next = { ...current, [id]: value }
+      saveNotes(next)
+      return next
+    })
+  }
+
+  async function enableNotify() {
+    if (!('Notification' in window)) return
+    const permission = await Notification.requestPermission()
+    const enabled = permission === 'granted'
+    setNotify(enabled)
+    saveNotify(enabled)
+  }
+
+  const year = cursor.getFullYear()
+  const month = cursor.getMonth()
+  const firstWeekday = startOfMonth(cursor).getDay()
+  const totalDays = daysInMonth(year, month)
+  const cells = [...Array(firstWeekday).fill(null), ...Array.from({ length: totalDays }, (_, i) => i + 1)]
+
+  return (
+    <div className="app">
+      <header className="top">
+        <div>
+          <p className="eyebrow">Scheduled catalysts · dates first</p>
+          <h1>Catalyst Calendar</h1>
+          <p className="lede">
+            Window of material buybacks, index changes, lockups, dividends, FDA dates, merger votes, OpEx, and OPEC+ oil-production meetings.
+            Each event has a buy, sell, or neutral lean from the Dec 30, 2026 research snapshot. These are not
+            personalized trade instructions.
+          </p>
+        </div>
+        <div className="top-actions">
+          <button type="button" onClick={regenerate}>
+            Rebuild window
+          </button>
+          <button type="button" className={notify ? 'on' : ''} onClick={enableNotify}>
+            {notify ? 'Alerts on' : 'Enable alerts'}
+          </button>
+        </div>
+      </header>
+
+      <section className="banner">
+        <div>
+          <strong>{todayEvents.length ? `${todayEvents.length} event${todayEvents.length === 1 ? '' : 's'} today` : 'No filtered events today'}</strong>
+          <p>
+            {todayEvents.length
+              ? todayEvents.map((event) => event.title).join(' · ')
+              : 'The next scheduled items are listed on the right. Dates can still move; recheck the source before acting.'}
+          </p>
+        </div>
+        <div className="range">
+          <label>
+            From
+            <input type="date" value={start} onChange={(event) => setStart(event.target.value)} />
+          </label>
+          <label>
+            To
+            <input type="date" value={end} onChange={(event) => setEnd(event.target.value)} />
+          </label>
+        </div>
+      </section>
+
+      <section className="toolbar">
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search ticker, company, or event"
+        />
+        <div className="filters">
+          {ALL_TYPES.filter((type) => type !== 'conditional').map((type) => (
+            <button
+              key={type}
+              type="button"
+              aria-pressed={types.includes(type)} className={types.includes(type) ? `chip ${type} on` : `chip ${type}`}
+              onClick={() => toggleType(type)}
+            >
+              {TYPE_LABELS[type]}
+            </button>
+          ))}
+        </div>
+        <div className="filters">
+          {(['buy', 'sell', 'neutral'] as Direction[]).map((direction) => (
+            <button
+              key={direction}
+              type="button"
+              aria-pressed={directions.includes(direction)} className={directions.includes(direction) ? `chip dir-${direction} on` : `chip dir-${direction}`}
+              onClick={() => toggleDirection(direction)}
+            >
+              {direction}
+            </button>
+          ))}
+        </div>
+        <div className="view-toggle">
+          <button type="button" aria-pressed={view === 'calendar'} className={view === 'calendar' ? 'on' : ''} onClick={() => setView('calendar')}>
+            Calendar
+          </button>
+          <button type="button" aria-pressed={view === 'list'} className={view === 'list' ? 'on' : ''} onClick={() => setView('list')}>
+            List
+          </button>
+        </div>
+      </section>
+
+      <div className="layout">
+        <main>
+          {view === 'calendar' ? (
+            <section className="calendar-card">
+              <div className="month-nav">
+                <button type="button" onClick={() => setCursor(new Date(year, month - 1, 1))}>
+                  Previous
+                </button>
+                <h2>{monthLabel(year, month)}</h2>
+                <button type="button" onClick={() => setCursor(new Date(year, month + 1, 1))}>
+                  Next
+                </button>
+              </div>
+              <div className="weekdays">
+                {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
+                  <span key={day}>{day}</span>
+                ))}
+              </div>
+              <div className="grid">
+                {cells.map((day, index) => {
+                  if (!day) return <div key={`empty-${index}`} className="cell empty" />
+                  const date = iso(new Date(year, month, day))
+                  const dayEvents = byDate.get(date) ?? []
+                  return (
+                    <button
+                      key={date}
+                      type="button"
+                      className={[
+                        'cell',
+                        date === selectedDate ? 'selected' : '',
+                        date === today ? 'today' : '',
+                        dayEvents.length ? 'has-events' : '',
+                      ].join(' ')}
+                      onClick={() => {
+                        setSelectedDate(date)
+                        setSelectedId(dayEvents[0]?.id ?? null)
+                      }}
+                    >
+                      <span className="day-num">{day}</span>
+                      <span className="dots">
+                        {dayEvents.slice(0, 4).map((event) => (
+                          <i key={event.id} className={event.type} />
+                        ))}
+                      </span>
+                      {dayEvents.length > 0 && <em>{dayEvents.length}</em>}
+                    </button>
+                  )
+                })}
+              </div>
+            </section>
+          ) : (
+            <section className="list-card">
+              {filtered.length === 0 && <p className="muted">No events match these filters.</p>}
+              {filtered.map((event) => (
+                <button
+                  key={event.id}
+                  type="button"
+                  className={selected?.id === event.id ? 'list-row selected' : 'list-row'}
+                  onClick={() => {
+                    setSelectedDate(event.date)
+                    setSelectedId(event.id)
+                  }}
+                >
+                  <span>{formatLongDate(event.date)}</span>
+                  <strong>{event.title}</strong>
+                  <em>
+                    {event.direction.toUpperCase()} · {event.companies.map((company) => company.ticker).join(', ')}
+                  </em>
+                </button>
+              ))}
+            </section>
+          )}
+
+          <section className="day-card">
+            <h3>{formatLongDate(selectedDate)}</h3>
+            {selectedEvents.length === 0 ? (
+              <p className="muted">No filtered events on this date.</p>
+            ) : (
+              selectedEvents.map((event) => (
+                <button
+                  key={event.id}
+                  type="button"
+                  className={selected?.id === event.id ? 'event-pill selected' : 'event-pill'}
+                  onClick={() => setSelectedId(event.id)}
+                >
+                  <i className={event.type} />
+                  <span>
+                    <strong>{event.title}</strong>
+                    <small>
+                      {TYPE_LABELS[event.type]}
+                      {event.timeEt ? ` · ${event.timeEt} ET` : ''}
+                      {` · ${event.direction.toUpperCase()} · ${event.companies.map((company) => company.ticker).join(', ')}`}
+                    </small>
+                  </span>
+                </button>
+              ))
+            )}
+          </section>
+        </main>
+
+        <aside>
+          {selected ? (
+            <article className="detail">
+              <p className="eyebrow">
+                {TYPE_LABELS[selected.type]} · {selected.dateStatus} date
+              </p>
+              <h2>{selected.title}</h2>
+              <p className={`call dir-${selected.direction}`}>
+                {selected.direction.toUpperCase()} · {selected.confidence} confidence · as of {selected.asOf}
+              </p>
+              <p className="when">
+                {formatLongDate(selected.date)}
+                {selected.timeEt ? ` · ${selected.timeEt} ET` : ''}
+              </p>
+              <button type="button" className={watch.includes(selected.id) ? 'on' : ''} onClick={() => toggleWatch(selected.id)}>
+                {watch.includes(selected.id) ? 'Watching for later research' : 'Save for later research'}
+              </button>
+              <h3>Companies / instruments</h3>
+              <ul>
+                {selected.companies.map((company) => (
+                  <li key={`${company.ticker}-${company.name}`}>
+                    <strong>{company.ticker}</strong> {company.name}
+                    {company.detail ? <span> — {company.detail}</span> : null}
+                  </li>
+                ))}
+              </ul>
+              <h3>Analysis</h3>
+              <p>{selected.analysis}</p>
+              <h3>Watch note</h3>
+              <p>{selected.recommendation}</p>
+              <h3>Why the date matters</h3>
+              <p>{selected.whyItMatters}</p>
+              {selected.notes ? <p className="muted">{selected.notes}</p> : null}
+              <h3>Research later</h3>
+              <ul>
+                {selected.researchNext.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <h3>Sources</h3>
+              <ul>
+                {selected.sources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} target="_blank" rel="noreferrer">
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <h3>Your notes</h3>
+              <textarea
+                value={notes[selected.id] ?? ''}
+                onChange={(event) => updateNote(selected.id, event.target.value)}
+                placeholder="Write what you want to check later. Saved in this browser."
+              />
+            </article>
+          ) : (
+            <article className="detail">
+              <h2>Pick a date</h2>
+              <p>Select a day to see companies, the watch note, and a place for later research.</p>
+            </article>
+          )}
+
+          <article className="side-card">
+            <h3>Coming up</h3>
+            {upcoming.length === 0 && <p className="muted">No upcoming events match these filters.</p>}
+            {upcoming.map((event) => (
+              <button
+                key={event.id}
+                type="button"
+                className="upcoming"
+                onClick={() => {
+                  setSelectedDate(event.date)
+                  setSelectedId(event.id)
+                  setCursor(startOfMonth(parseIso(event.date)))
+                }}
+              >
+                <span>{formatLongDate(event.date)}</span>
+                <strong>
+                  {event.direction.toUpperCase()} · {event.title}
+                </strong>
+              </button>
+            ))}
+          </article>
+
+          <article className="side-card">
+            <h3>No fixed date yet</h3>
+            {undated.length === 0 && <p className="muted">No undated events match these filters.</p>}
+            {undated.map((event) => (
+              <div key={event.id} className="undated">
+                <strong>
+                  {event.direction.toUpperCase()} · {event.title}
+                </strong>
+                <p>{event.analysis}</p>
+              </div>
+            ))}
+          </article>
+        </aside>
+      </div>
+
+      <footer>
+        Research snapshot as of Dec 30, 2026. Buy / sell / neutral calls are directional leans from public prices,
+        filings, and catalyst mechanics. They are not personalized advice, and they can be wrong. Recheck the source
+        before acting.
+      </footer>
+    </div>
+  )
+}

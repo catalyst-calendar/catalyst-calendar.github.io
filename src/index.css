@@ -1,0 +1,26 @@
+:root {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: #f4efe6;
+  background: #0d0b09;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(215, 164, 65, 0.12), transparent 28%),
+    #0d0b09;
+}
+
+a {
+  color: #d7a441;
+}
+
+#root {
+  min-height: 100vh;
+}
