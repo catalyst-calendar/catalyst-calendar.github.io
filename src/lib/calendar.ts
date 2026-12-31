@@ -1,5 +1,6 @@
 import { ADDED_CONDITIONAL, ADDED_EVENTS } from '../data/catalystAdds'
 import { COMPANY_EVENTS, CONDITIONAL_EVENTS } from '../data/companyEvents'
+import { fetchedEvents, withWarnings } from './fetched'
 import { enrichEvent } from './research'
 import type { CatalystDraft, CatalystEvent } from '../types'
 
@@ -21,6 +22,26 @@ function thirdFriday(year: number, monthIndex: number): Date {
   const first = new Date(year, monthIndex, 1)
   const offset = (5 - first.getDay() + 7) % 7
   return new Date(year, monthIndex, 1 + offset + 14)
+}
+
+function goodFriday(year: number): string {
+  const a = year % 19
+  const b = Math.floor(year / 100)
+  const c = year % 100
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7
+  const m = Math.floor((a + 11 * h + 22 * l) / 451)
+  // Day 0 of the formula is March 22. Good Friday is two days before Easter.
+  return iso(new Date(year, 2, 22 + h + l - 7 * m - 2))
+}
+
+/** Expiration moves to Thursday when the market is closed on the third Friday. */
+export function expirationDay(year: number, monthIndex: number): string {
+  const friday = thirdFriday(year, monthIndex)
+  const day = friday.getDate()
+  // Juneteenth is a Friday holiday when June 19 is a Friday or a Saturday.
+  const closed = iso(friday) === goodFriday(year) || (monthIndex === 5 && (day === 19 || day === 18))
+  return closed ? iso(new Date(year, monthIndex, day - 1)) : iso(friday)
 }
 
 function inRange(date: string, start: string, end: string): boolean {
@@ -79,7 +100,7 @@ function opexEvents(start: string, end: string): CatalystDraft[] {
   const endDate = parseIso(end)
   for (let year = startDate.getFullYear(); year <= endDate.getFullYear(); year += 1) {
     for (let month = 0; month < 12; month += 1) {
-      const date = iso(thirdFriday(year, month))
+      const date = expirationDay(year, month)
       if (!inRange(date, start, end)) continue
       const quarterly = month === 2 || month === 5 || month === 8 || month === 11
       events.push({
@@ -106,10 +127,41 @@ function opexEvents(start: string, end: string): CatalystDraft[] {
   return events
 }
 
+/** The S&P and Nasdaq-100 indexes change after the close of the third Friday of each quarter's last month. */
+function rebalanceEvents(start: string, end: string, researched: CatalystDraft[]): CatalystDraft[] {
+  const events: CatalystDraft[] = []
+  for (let year = parseIso(start).getFullYear(); year <= parseIso(end).getFullYear(); year += 1) {
+    for (const month of [2, 5, 8, 11]) {
+      const date = expirationDay(year, month)
+      if (!inRange(date, start, end) || researched.some((event) => event.type === 'index' && event.date === date)) continue
+      events.push({
+        id: `index-quarterly-${date}`,
+        date,
+        timeEt: '16:00',
+        type: 'index',
+        title: 'S&P and Nasdaq-100 quarterly rebalance after the close',
+        companies: [
+          { ticker: 'SPX', name: 'S&P 500' },
+          { ticker: 'NDX', name: 'Nasdaq-100' },
+        ],
+        dateStatus: 'rule',
+        stance: 'watch',
+        recommendation: 'Expect heavy volume at the close. The names being added and removed are announced about a week before.',
+        whyItMatters: 'Index funds trade to match the new weights at the closing price.',
+        researchNext: ['Announced additions and removals', 'Size of the change against daily volume'],
+        sources: [{ label: 'S&P DJI index news', url: 'https://www.spglobal.com/spdji/en/media-center/news-announcements/' }],
+      })
+    }
+  }
+  return events
+}
+
 export function generateCalendar(start: string, end: string): CatalystEvent[] {
+  const researched = withWarnings([...COMPANY_EVENTS, ...ADDED_EVENTS])
   const dated = [
-    ...COMPANY_EVENTS,
-    ...ADDED_EVENTS,
+    ...researched,
+    ...fetchedEvents(researched),
+    ...rebalanceEvents(start, end, researched),
     ...CONDITIONAL_EVENTS.filter((event) => event.date !== 'conditional'),
     ...ADDED_CONDITIONAL.filter((event) => event.date !== 'conditional'),
     ...opecEvents(),
