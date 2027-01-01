@@ -6,6 +6,8 @@ on:
   schedule:
     # Every morning before the US market opens
     - cron: '40 10 * * *'
+    # A second try, for days when the SEC was down in the morning
+    - cron: '10 13 * * *'
   workflow_dispatch:
 
 permissions:
