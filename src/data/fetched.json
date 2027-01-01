@@ -1,0 +1,430 @@
+{
+ "checkedOn": "2026-12-31",
+ "events": [
+  {
+   "kind": "lockup",
+   "ticker": "COPR",
+   "name": "Idaho Copper Corp",
+   "filed": "2026-07-06",
+   "source": "https://www.sec.gov/Archives/edgar/data/1263364/000149315226032040/form424b4.htm",
+   "date": "2027-01-01",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "GPRO",
+   "name": "GoPro, Inc.",
+   "filed": "2026-12-03",
+   "source": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026077117/a2026definitiveproxystatem.htm",
+   "date": "2027-01-04",
+   "doubt": "A later filing talks about moving the meeting.",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "BWIN",
+   "name": "Baldwin Insurance Group, Inc.",
+   "filed": "2026-11-16",
+   "source": "https://www.sec.gov/Archives/edgar/data/1781755/000114036126044248/ny20082659x6_defm14a.htm",
+   "date": "2027-01-06",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "ADT",
+   "name": "ADT Inc.",
+   "filed": "2026-12-02",
+   "source": "https://www.sec.gov/Archives/edgar/data/1703056/000162828026076564/adt-defm14a.htm",
+   "date": "2027-01-07",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "QMLS",
+   "name": "QumulusAI, Inc.",
+   "filed": "2026-07-15",
+   "source": "https://www.sec.gov/Archives/edgar/data/2084026/000143774926023622/quma20260714_424b4.htm",
+   "date": "2027-01-10",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "CSQR",
+   "name": "Csquare, Inc.",
+   "filed": "2026-07-16",
+   "source": "https://www.sec.gov/Archives/edgar/data/2105398/000110465926084293/tm264837-15_424b4.htm",
+   "date": "2027-01-11",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "NTWO",
+   "name": "Newbury Street II Acquisition Corp",
+   "filed": "2026-12-21",
+   "source": "https://www.sec.gov/Archives/edgar/data/2028027/000118518526006170/ntwo2defm14a121626.htm",
+   "date": "2027-01-11",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "STDN",
+   "name": "Standard Nuclear, Inc.",
+   "filed": "2026-07-16",
+   "source": "https://www.sec.gov/Archives/edgar/data/2086716/000121390026078747/ea0276071-13.htm",
+   "date": "2027-01-11",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "BRN",
+   "name": "Barnwell Industries Inc",
+   "filed": "2026-12-15",
+   "source": "https://www.sec.gov/Archives/edgar/data/10048/000114036126048185/ny20084043x2_defm14a.htm",
+   "date": "2027-01-12",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "BRZE",
+   "name": "Braze, Inc.",
+   "filed": "2026-11-30",
+   "source": "https://www.sec.gov/Archives/edgar/data/1676238/000114036126045933/ny20084397x2_defm14a.htm",
+   "date": "2027-01-12",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "RXO",
+   "name": "RXO, Inc.",
+   "filed": "2026-12-10",
+   "source": "https://www.sec.gov/Archives/edgar/data/1929561/000114036126047703/ny20083642x4_defm14a.htm",
+   "date": "2027-01-12",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "PRTH",
+   "name": "Priority Technology Holdings, Inc.",
+   "filed": "2026-12-10",
+   "source": "https://www.sec.gov/Archives/edgar/data/1653558/000121390026128438/ea0309852-04.htm",
+   "date": "2027-01-13",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "SLN",
+   "name": "Silence Therapeutics plc",
+   "filed": "2026-12-08",
+   "source": "https://www.sec.gov/Archives/edgar/data/1479615/000119312526489943/d88490ddefm14a.htm",
+   "date": "2027-01-19",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "SCTX",
+   "name": "Scribe Therapeutics, Inc.",
+   "filed": "2026-07-27",
+   "source": "https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm",
+   "date": "2027-01-22",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "VGZ",
+   "name": "Vista Gold Corp",
+   "filed": "2026-12-07",
+   "source": "https://www.sec.gov/Archives/edgar/data/783324/000110465926135282/tm2627757-3_defm14a.htm",
+   "date": "2027-01-22",
+   "doubt": "A later filing talks about moving the meeting.",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "REF",
+   "name": "Reformation Inc.",
+   "filed": "2026-07-30",
+   "source": "https://www.sec.gov/Archives/edgar/data/1787117/000110465926088733/tm2513004-17_424b4.htm",
+   "date": "2027-01-25",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "SGRY",
+   "name": "Surgery Partners, Inc.",
+   "filed": "2026-12-23",
+   "source": "https://www.sec.gov/Archives/edgar/data/1638833/000110465926140315/tm2630555-6_defm14a.htm",
+   "date": "2027-01-25",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "APMD",
+   "name": "Apnimed, Inc.",
+   "filed": "2026-07-31",
+   "source": "https://www.sec.gov/Archives/edgar/data/1745648/000119312526328422/apmd_424b4.htm",
+   "date": "2027-01-26",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "JMKE",
+   "name": "Jersey Mike's Subs Inc.",
+   "filed": "2026-07-31",
+   "source": "https://www.sec.gov/Archives/edgar/data/2127043/000119312526326453/project_70_424b4.htm",
+   "date": "2027-01-26",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "NINE",
+   "name": "Nine Energy Service, Inc.",
+   "filed": "2026-12-28",
+   "source": "https://www.sec.gov/Archives/edgar/data/1532286/000121390026133092/ea0315174-02.htm",
+   "date": "2027-01-27",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "SKYE",
+   "name": "Skye Bioscience, Inc.",
+   "filed": "2026-12-29",
+   "source": "https://www.sec.gov/Archives/edgar/data/1516551/000162828026081410/skye20261229-proxydefm14a.htm",
+   "date": "2027-01-29",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "ATTO",
+   "name": "Attovia Therapeutics, Inc.",
+   "filed": "2026-08-05",
+   "source": "https://www.sec.gov/Archives/edgar/data/2058707/000119312526334997/d40469d424b4.htm",
+   "date": "2027-01-31",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "BRVE",
+   "name": "Braveheart Bio, Inc.",
+   "filed": "2026-08-06",
+   "source": "https://www.sec.gov/Archives/edgar/data/2131524/000162828026054354/braveheartbioinc-sx1a2.htm",
+   "date": "2027-02-01",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "BILL",
+   "name": "BILL Holdings, Inc.",
+   "filed": "2026-12-29",
+   "source": "https://www.sec.gov/Archives/edgar/data/1786352/000119312526513445/d194889ddefm14a.htm",
+   "date": "2027-02-02",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "BLSM",
+   "name": "BlossomHill Therapeutics, Inc.",
+   "filed": "2026-08-07",
+   "source": "https://www.sec.gov/Archives/edgar/data/1839970/000119312526340215/d98958d424b4.htm",
+   "date": "2027-02-02",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "LTGO",
+   "name": "Latigo Biotherapeutics, Inc.",
+   "filed": "2026-08-07",
+   "source": "https://www.sec.gov/Archives/edgar/data/2056611/000119312526340329/d38775d424b4.htm",
+   "date": "2027-02-02",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "PAG",
+   "name": "Penske Automotive Group, Inc.",
+   "filed": "2026-12-28",
+   "source": "https://www.sec.gov/Archives/edgar/data/1019849/000114036126049638/ny20083135x6_defm14a.htm",
+   "date": "2027-02-02",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "TP",
+   "name": "Ticketplus Ltd.",
+   "filed": "2026-08-07",
+   "source": "https://www.sec.gov/Archives/edgar/data/2104296/000121390026086641/ea0301091-424b4_ticket.htm",
+   "date": "2027-02-02",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "SHLS",
+   "name": "Shoals Technologies Group, Inc.",
+   "filed": "2026-12-31",
+   "source": "https://www.sec.gov/Archives/edgar/data/1831651/000119312526516382/d130076ddefm14a.htm",
+   "date": "2027-02-03",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "ADBT",
+   "name": "Advasa Holdings, Inc.",
+   "filed": "2026-08-12",
+   "source": "https://www.sec.gov/Archives/edgar/data/2084227/000149315226037407/form424b4.htm",
+   "date": "2027-02-07",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "VOGX",
+   "name": "Vogenx, Inc.",
+   "filed": "2026-08-12",
+   "source": "https://www.sec.gov/Archives/edgar/data/1903784/000118518526003448/vogenx424b4081126.htm",
+   "date": "2027-02-07",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "HRTX",
+   "name": "Heron Therapeutics, Inc.",
+   "filed": "2026-12-31",
+   "source": "https://www.sec.gov/Archives/edgar/data/818033/000114036126049933/ny20085955x2_defm14a.htm",
+   "date": "2027-02-09",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "INSM",
+   "name": "INSMED Inc",
+   "filed": "2026-12-28",
+   "source": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126049559/ny20086349x2_defm14a.htm",
+   "date": "2027-02-09",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "ticker": "LITE",
+   "name": "Lumentum Holdings Inc.",
+   "filed": "2026-12-22",
+   "source": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm",
+   "date": "2027-02-09",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "LYNX",
+   "name": "Lyntris Inc.",
+   "filed": "2026-08-19",
+   "source": "https://www.sec.gov/Archives/edgar/data/2132582/000119312526356916/d23330d424b4.htm",
+   "date": "2027-02-14",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "ETRA",
+   "name": "Electra Therapeutics, Inc.",
+   "filed": "2026-09-18",
+   "source": "https://www.sec.gov/Archives/edgar/data/2088082/000119312526395670/d61940d424b4.htm",
+   "date": "2027-03-16",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "OIG",
+   "name": "Orion180 Insurance Group Inc.",
+   "filed": "2026-09-21",
+   "source": "https://www.sec.gov/Archives/edgar/data/2124472/000162828026062794/orion180-424b4.htm",
+   "date": "2027-03-19",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "ADRX",
+   "name": "ADARx Pharmaceuticals, Inc.",
+   "filed": "2026-09-28",
+   "source": "https://www.sec.gov/Archives/edgar/data/1802369/000119312526403094/d903461d424b4.htm",
+   "date": "2027-03-26",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "ROZE",
+   "name": "Roze Ai Inc.",
+   "filed": "2026-09-28",
+   "source": "https://www.sec.gov/Archives/edgar/data/2075335/000121390026104150/ea0306875-424b4_roze.htm",
+   "date": "2027-03-26",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "ACCV",
+   "name": "Accelevation Holdings Corp.",
+   "filed": "2026-10-01",
+   "source": "https://www.sec.gov/Archives/edgar/data/2141406/000162828026064097/accelevationllc-424b4.htm",
+   "date": "2027-03-29",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "IAM",
+   "name": "Iambic Therapeutics, Inc.",
+   "filed": "2026-10-15",
+   "source": "https://www.sec.gov/Archives/edgar/data/1997038/000119312526422865/iambic_inception_424b4.htm",
+   "date": "2027-04-12",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "CTY",
+   "name": "City Therapeutics, Inc.",
+   "filed": "2026-10-16",
+   "source": "https://www.sec.gov/Archives/edgar/data/2143850/000110465926116636/tm2619715-10_424b4.htm",
+   "date": "2027-04-13",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "ASPE",
+   "name": "Aspen Neuroscience, Inc.",
+   "filed": "2026-10-30",
+   "source": "https://www.sec.gov/Archives/edgar/data/2124080/000119312526441782/elevation_424b4.htm",
+   "date": "2027-04-27",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "VVVV",
+   "name": "vVARDIS Holding AG",
+   "filed": "2026-11-16",
+   "source": "https://www.sec.gov/Archives/edgar/data/1907709/000114036126043938/ny20076472x18_424b4.htm",
+   "date": "2027-05-14",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "WWB",
+   "name": "Windward Bio Group AG",
+   "filed": "2026-11-16",
+   "source": "https://www.sec.gov/Archives/edgar/data/2145089/000119312526461203/d111653d424b4.htm",
+   "date": "2027-05-14",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "filed": "2026-11-19",
+   "source": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+   "date": "2027-05-17",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "lockup",
+   "ticker": "LIS",
+   "name": "LIS Technologies Inc",
+   "filed": "2026-12-17",
+   "source": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
+   "date": "2027-06-14",
+   "firstSeen": "2026-12-31"
+  }
+ ]
+}

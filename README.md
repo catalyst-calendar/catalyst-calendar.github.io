@@ -21,6 +21,15 @@ Every push to `main` builds the app and publishes it to GitHub Pages through `.g
 
 Saved events and notes stay in each visitor's own browser. They are not uploaded or shared.
 
+## Daily update
+
+A GitHub job runs every morning (`npm run update`), saves what it finds in `src/data/fetched.json`, and publishes the page again:
+
+- **Merger votes:** dates that merger proxies name with the words "held on", from the SEC's public search. A date is marked "Check date" when a later filing talks about moving the meeting.
+- **IPO lockups:** an estimate of 180 days after pricing, for new stocks whose prospectus mentions a 180-day lockup.
+
+Options expirations and quarterly index rebalances are calculated from their fixed rules, including market holidays. Buybacks, dividends, FDA dates, and OPEC+ meetings are still added by hand. Fetched events have no buy or sell lean. If the SEC does not answer, the page keeps the last good list and its date.
+
 ## What it does
 
 - Builds a dated calendar for a chosen window. The default is the next five months.

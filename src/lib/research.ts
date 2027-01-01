@@ -1,5 +1,7 @@
 import type { CatalystDraft, CatalystEvent, Confidence, Direction } from '../types'
 
+import { CHECKED_ON } from './fetched'
+
 const AS_OF = '2026-12-30'
 
 interface Call {
@@ -360,6 +362,7 @@ const BY_ID: Record<string, Call> = {
 }
 
 function fallback(event: CatalystDraft): Call {
+  if (event.id.startsWith('sec-')) return N('Found automatically and not researched yet, so there is no buy or sell lean.', 'low')
   if (event.type === 'fda') {
     return N(
       'FDA goal dates are binary. Approval is often partly priced in, and a rejection can gap a smaller stock. Without a fresh company-specific setup, the pre-event call is neutral. Recheck the filing, cash runway, and whether the stock already ran into the date.',
@@ -405,5 +408,5 @@ function fallback(event: CatalystDraft): Call {
 
 export function enrichEvent(event: CatalystDraft): CatalystEvent {
   const call = BY_ID[event.id] ?? fallback(event)
-  return { ...event, ...call, asOf: AS_OF }
+  return { ...event, ...call, asOf: event.id.startsWith('sec-') ? CHECKED_ON : AS_OF }
 }
