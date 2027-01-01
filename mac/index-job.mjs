@@ -95,7 +95,7 @@ export function check(repo, { publish, run = call(repo) }) {
   }
   const ours = read(file)
   const result = { refused: !!ours.failed?.index, found: news(before, ours), changed: run('git', 'diff', '--name-only', '--', DATA).trim() !== '' }
-  if (!result.changed) return result
+  if (publish && !result.changed) return result
   verify()
   if (!publish) return { ...result, diff: run('git', 'diff', '--', DATA) }
   const commit = () => {
@@ -210,7 +210,7 @@ const commands = {
       const { refused, found, changed, diff } = check(copy, { publish: false })
       console.log(refused ? 'S&P did not answer.' : `S&P answered. ${found.length} new changes.`)
       for (const { ticker, name, action, index, date } of found) console.log(`  ${date} ${name} (${ticker}): ${action}, ${index}`)
-      console.log(changed ? `Tests and build passed. This would be published:\n${diff}` : 'Nothing would be published.')
+      console.log(`Lint, tests and build passed. ${changed ? `This would be published:\n${diff}` : 'Nothing would be published, because nothing changed.'}`)
     } finally {
       rmSync(copy, { recursive: true, force: true })
     }
