@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.second.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -52,6 +52,13 @@ jobs:
         with:
           path: dist
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # GitHub sometimes answers "Deployment failed, try again later".
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: second
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Report dates that were not updated
         # Only a warning: the page is published, and it says which dates are older.
