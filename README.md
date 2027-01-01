@@ -25,10 +25,22 @@ Saved events and notes stay in each visitor's own browser. They are not uploaded
 
 A GitHub job runs every Monday, Wednesday and Friday morning, with a second try later the same morning (`npm run update`), saves what it finds in `src/data/fetched.json`, and publishes the page again:
 
-- **Merger votes:** dates that merger proxies name with the words "held on", from the SEC's public search. A date is marked "Check date" when a later filing talks about moving the meeting.
-- **IPO lockups:** an estimate of 180 days after pricing, for new stocks whose prospectus mentions a 180-day lockup.
+| Kind | Source | New dates | Recheck of the dates added by hand |
+| --- | --- | --- | --- |
+| Merger votes | SEC search | Dates in merger proxies after the words "held on" | Postponed or adjourned meetings with their new date, and closed or ended deals. Court hearings move only when a filing names a new date |
+| IPO lockups | SEC search | An estimate: 180 days after pricing | The 180 days, and filings about an early release. Lockups in stages are not rechecked |
+| FDA dates | SEC search, openFDA | Goal dates that companies name in their filings | Confirmed, moved or missing in the newest report, and approvals. openFDA has no gene or cell therapies |
+| Dividends | SEC search | Special dividends, by record date | The record date. Many companies announce regular dividends outside the SEC |
+| Buybacks | SEC search | Offers to holders with an end date, and new programs of $1 billion or more | Newer figures and suspended programs |
+| Index changes | S&P Dow Jones Indices news feed | Announced additions and removals | The announced day |
+| OPEC+ meetings | None | By hand | By hand. The OPEC site refuses automatic visitors |
+| Options expirations, quarterly rebalances | Fixed rules, with market holidays | Calculated | Not needed |
 
-Options expirations and quarterly index rebalances are calculated from their fixed rules, including market holidays. Buybacks, dividends, FDA dates, and OPEC+ meetings are still added by hand. Fetched events have no buy or sell lean. If the SEC does not answer, the page keeps the last good list and its date.
+Nasdaq-100 changes and FDA dates of companies that do not file with the SEC (Roche, Otsuka, Shionogi, Nicox) are not checked automatically either.
+
+The update is a plain script: exact word searches, no AI, no keys and no paid services. The SEC search does not show the text of a filing, so the script asks whether a filing has a wording such as "postponed to February 18, 2027". A date counts only when the wording is clear. Otherwise the event says "Check date" and links the filing. Fetched events have no buy or sell lean.
+
+Each kind is checked on its own. If a source does not answer, that kind keeps its last good list, and the page shows when each kind was last checked. The text written by hand stays, and new dates and warnings are added to it. A run takes about five minutes.
 
 ## What it does
 
@@ -39,7 +51,7 @@ Options expirations and quarterly index rebalances are calculated from their fix
 
 ## Data notes
 
-Dates were checked against public sources on December 30, 2026:
+The dates added by hand were checked against public sources on December 30, 2026:
 
 - OPEC+ ministerial statement of November 29, 2026, including the June 6, 2027 production meeting
 - S&P DJI 2027 rebalance calendar

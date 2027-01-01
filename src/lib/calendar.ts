@@ -156,17 +156,17 @@ function rebalanceEvents(start: string, end: string, researched: CatalystDraft[]
   return events
 }
 
+const researchedEvents = () => withWarnings([...COMPANY_EVENTS, ...ADDED_EVENTS, ...CONDITIONAL_EVENTS, ...ADDED_CONDITIONAL])
+
 export function generateCalendar(start: string, end: string): CatalystEvent[] {
-  const researched = withWarnings([...COMPANY_EVENTS, ...ADDED_EVENTS])
+  const researched = researchedEvents()
   const dated = [
     ...researched,
     ...fetchedEvents(researched),
     ...rebalanceEvents(start, end, researched),
-    ...CONDITIONAL_EVENTS.filter((event) => event.date !== 'conditional'),
-    ...ADDED_CONDITIONAL.filter((event) => event.date !== 'conditional'),
     ...opecEvents(),
     ...opexEvents(start, end),
-  ].filter((event) => inRange(event.date, start, end))
+  ].filter((event) => event.date !== 'conditional' && inRange(event.date, start, end))
 
   return dated
     .map(enrichEvent)
@@ -174,7 +174,8 @@ export function generateCalendar(start: string, end: string): CatalystEvent[] {
 }
 
 export function conditionalEvents(): CatalystEvent[] {
-  return [...CONDITIONAL_EVENTS, ...ADDED_CONDITIONAL]
+  const researched = researchedEvents()
+  return [...researched, ...fetchedEvents(researched)]
     .filter((event) => event.date === 'conditional')
     .map(enrichEvent)
 }

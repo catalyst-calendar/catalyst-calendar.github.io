@@ -1,7 +1,7 @@
 import type { CatalystDraft } from '../types'
 
 const buybacks = 'https://buybacktracker.com/announcements'
-const spdji = 'https://press.spglobal.com/2026-12-28-Flex-Set-to-Join-S-P-500-IonQ-to-Join-S-P-MidCap-400-Others-to-Join-S-P-SmallCap-600'
+const spdji = 'https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices'
 
 
 function dealVote(

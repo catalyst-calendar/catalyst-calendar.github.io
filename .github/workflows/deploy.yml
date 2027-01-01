@@ -36,6 +36,7 @@ jobs:
         id: update
         if: github.event_name != 'push'
         continue-on-error: true
+        timeout-minutes: 25
         run: npm run update
       - run: npm run lint
       - run: npm test
@@ -46,12 +47,14 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add src/data/fetched.json
-          git diff --cached --quiet || (git commit -m 'Update dates from SEC filings' && git push)
+          git diff --cached --quiet || (git commit -m 'Update dates from public sources' && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Report a failed update
-        if: steps.update.outcome == 'failure'
-        run: echo 'The dates could not be updated. The page still shows the last good list.' && exit 1
+        if: steps.update.outcome == 'failure' || steps.update.outputs.failed
+        env:
+          FAILED: ${{ steps.update.outputs.failed }}
+        run: echo "Not updated - ${FAILED:-all dates}. The page still shows their last good list." && exit 1

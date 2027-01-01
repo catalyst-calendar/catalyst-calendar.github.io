@@ -1,6 +1,36 @@
 {
  "checkedOn": "2026-12-31",
+ "checks": {
+  "deal": "2026-12-31",
+  "lockup": "2026-12-31",
+  "fda": "2026-12-31",
+  "dividend": "2026-12-31",
+  "buyback": "2026-12-31",
+  "index": "2026-12-31"
+ },
  "events": [
+  {
+   "kind": "dividend",
+   "cik": "0001655050",
+   "ticker": "BCSF",
+   "name": "Bain Capital Specialty Finance, Inc.",
+   "filed": "2026-12-14",
+   "source": "https://www.sec.gov/Archives/edgar/data/1655050/000119312526495950/bcsf-ex99_1.htm",
+   "date": "2026-12-31",
+   "doubt": "The filing has a regular dividend too, so read which one this date is for.",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "dividend",
+   "cik": "0001747777",
+   "ticker": "OTF",
+   "name": "Blue Owl Technology Finance Corp.",
+   "filed": "2026-11-04",
+   "source": "https://www.sec.gov/Archives/edgar/data/1747777/000174777726000037/exhibit991pressrelease-ann.htm",
+   "date": "2026-12-31",
+   "doubt": "The filing has a regular dividend too, so read which one this date is for.",
+   "firstSeen": "2026-12-31"
+  },
   {
    "kind": "lockup",
    "ticker": "COPR",
@@ -11,17 +41,83 @@
    "firstSeen": "2026-12-31"
   },
   {
-   "kind": "vote",
-   "ticker": "GPRO",
-   "name": "GoPro, Inc.",
-   "filed": "2026-12-03",
-   "source": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026077117/a2026definitiveproxystatem.htm",
+   "kind": "dividend",
+   "cik": "0001401521",
+   "ticker": "ACIC",
+   "name": "AMERICAN COASTAL INSURANCE Corp",
+   "filed": "2026-11-30",
+   "source": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000047/acic-ex99_1.htm",
    "date": "2027-01-04",
-   "doubt": "A later filing talks about moving the meeting.",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "fda",
+   "cik": "0001811063",
+   "ticker": "NUVB",
+   "name": "Nuvation Bio Inc.",
+   "filed": "2026-08-06",
+   "source": "https://www.sec.gov/Archives/edgar/data/1811063/000119312526336646/nuvb-20260630.htm",
+   "date": "2027-01-04",
+   "doubt": "The company named this date in a filing of 2026-08-06, but not in its report of 2026-11-04.",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "dividend",
+   "cik": "0000074260",
+   "ticker": "ORI",
+   "name": "Old Republic International Corp",
+   "filed": "2026-12-10",
+   "source": "https://www.sec.gov/Archives/edgar/data/74260/000007426026000110/a12_10x26newsrelease.htm",
+   "date": "2027-01-04",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "index",
+   "date": "2027-01-04",
+   "index": "S&P SmallCap 600",
+   "action": "Addition",
+   "name": "Trinzic",
+   "ticker": "TZIC",
+   "filed": "2026-12-30",
+   "source": "https://press.spglobal.com/2026-12-30-Trinzic-and-Caris-Life-Sciences-Set-to-Join-S-P-SmallCap-600",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "index",
+   "date": "2027-01-05",
+   "index": "S&P SmallCap 600",
+   "action": "Addition",
+   "name": "Caris Life Sciences",
+   "ticker": "CAI",
+   "filed": "2026-12-30",
+   "source": "https://press.spglobal.com/2026-12-30-Trinzic-and-Caris-Life-Sciences-Set-to-Join-S-P-SmallCap-600",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "index",
+   "date": "2027-01-05",
+   "index": "S&P SmallCap 600",
+   "action": "Deletion",
+   "name": "NCR Atleos",
+   "ticker": "NATL",
+   "filed": "2026-12-30",
+   "source": "https://press.spglobal.com/2026-12-30-Trinzic-and-Caris-Life-Sciences-Set-to-Join-S-P-SmallCap-600",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "index",
+   "date": "2027-01-05",
+   "index": "S&P SmallCap 600",
+   "action": "Deletion",
+   "name": "Papa John's International",
+   "ticker": "PZZA",
+   "filed": "2026-12-30",
+   "source": "https://press.spglobal.com/2026-12-30-Trinzic-and-Caris-Life-Sciences-Set-to-Join-S-P-SmallCap-600",
    "firstSeen": "2026-12-31"
   },
   {
    "kind": "vote",
+   "cik": "0001781755",
    "ticker": "BWIN",
    "name": "Baldwin Insurance Group, Inc.",
    "filed": "2026-11-16",
@@ -30,12 +126,34 @@
    "firstSeen": "2026-12-31"
   },
   {
+   "kind": "fda",
+   "cik": "0001326110",
+   "ticker": "IBRX",
+   "name": "ImmunityBio, Inc.",
+   "filed": "2026-08-04",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000079/ibrx-20260630.htm",
+   "date": "2027-01-06",
+   "doubt": "The company named this date in a filing of 2026-08-04, but not in its report of 2026-11-09.",
+   "firstSeen": "2026-12-31"
+  },
+  {
    "kind": "vote",
+   "cik": "0001703056",
    "ticker": "ADT",
    "name": "ADT Inc.",
    "filed": "2026-12-02",
    "source": "https://www.sec.gov/Archives/edgar/data/1703056/000162828026076564/adt-defm14a.htm",
    "date": "2027-01-07",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "dividend",
+   "cik": "0001490906",
+   "ticker": "CFFN",
+   "name": "Capitol Federal Financial, Inc.",
+   "filed": "2026-12-18",
+   "source": "https://www.sec.gov/Archives/edgar/data/1490906/000149090626000051/cffn-20261218.htm",
+   "date": "2027-01-08",
    "firstSeen": "2026-12-31"
   },
   {
@@ -58,6 +176,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0002028027",
    "ticker": "NTWO",
    "name": "Newbury Street II Acquisition Corp",
    "filed": "2026-12-21",
@@ -76,6 +195,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0000010048",
    "ticker": "BRN",
    "name": "Barnwell Industries Inc",
    "filed": "2026-12-15",
@@ -85,6 +205,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001676238",
    "ticker": "BRZE",
    "name": "Braze, Inc.",
    "filed": "2026-11-30",
@@ -94,6 +215,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001929561",
    "ticker": "RXO",
    "name": "RXO, Inc.",
    "filed": "2026-12-10",
@@ -103,6 +225,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001653558",
    "ticker": "PRTH",
    "name": "Priority Technology Holdings, Inc.",
    "filed": "2026-12-10",
@@ -111,7 +234,19 @@
    "firstSeen": "2026-12-31"
   },
   {
+   "kind": "dividend",
+   "cik": "0000885245",
+   "ticker": "BKE",
+   "name": "Buckle Inc",
+   "filed": "2026-12-08",
+   "source": "https://www.sec.gov/Archives/edgar/data/885245/000088524526000045/bke20261288-kdivex.htm",
+   "date": "2027-01-15",
+   "doubt": "The filing has a regular dividend too, so read which one this date is for.",
+   "firstSeen": "2026-12-31"
+  },
+  {
    "kind": "vote",
+   "cik": "0001479615",
    "ticker": "SLN",
    "name": "Silence Therapeutics plc",
    "filed": "2026-12-08",
@@ -130,12 +265,15 @@
   },
   {
    "kind": "vote",
+   "cik": "0000783324",
    "ticker": "VGZ",
    "name": "Vista Gold Corp",
    "filed": "2026-12-07",
    "source": "https://www.sec.gov/Archives/edgar/data/783324/000110465926135282/tm2627757-3_defm14a.htm",
    "date": "2027-01-22",
    "doubt": "A later filing talks about moving the meeting.",
+   "notice": "https://www.sec.gov/Archives/edgar/data/783324/000110465926137862/tm2631997d1_defa14a.htm",
+   "noticeFiled": "2026-12-16",
    "firstSeen": "2026-12-31"
   },
   {
@@ -149,6 +287,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001638833",
    "ticker": "SGRY",
    "name": "Surgery Partners, Inc.",
    "filed": "2026-12-23",
@@ -176,6 +315,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001532286",
    "ticker": "NINE",
    "name": "Nine Energy Service, Inc.",
    "filed": "2026-12-28",
@@ -185,6 +325,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001516551",
    "ticker": "SKYE",
    "name": "Skye Bioscience, Inc.",
    "filed": "2026-12-29",
@@ -212,6 +353,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001786352",
    "ticker": "BILL",
    "name": "BILL Holdings, Inc.",
    "filed": "2026-12-29",
@@ -239,6 +381,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001019849",
    "ticker": "PAG",
    "name": "Penske Automotive Group, Inc.",
    "filed": "2026-12-28",
@@ -257,6 +400,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001831651",
    "ticker": "SHLS",
    "name": "Shoals Technologies Group, Inc.",
    "filed": "2026-12-31",
@@ -284,6 +428,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0000818033",
    "ticker": "HRTX",
    "name": "Heron Therapeutics, Inc.",
    "filed": "2026-12-31",
@@ -293,6 +438,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001104506",
    "ticker": "INSM",
    "name": "INSMED Inc",
    "filed": "2026-12-28",
@@ -302,6 +448,7 @@
   },
   {
    "kind": "vote",
+   "cik": "0001633978",
    "ticker": "LITE",
    "name": "Lumentum Holdings Inc.",
    "filed": "2026-12-22",
@@ -316,6 +463,41 @@
    "filed": "2026-08-19",
    "source": "https://www.sec.gov/Archives/edgar/data/2132582/000119312526356916/d23330d424b4.htm",
    "date": "2027-02-14",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "fda",
+   "cik": "0001697862",
+   "ticker": "ARGX",
+   "name": "Argenx Se",
+   "filed": "2026-10-22",
+   "source": "https://www.sec.gov/Archives/edgar/data/1697862/000169786226000034/argxq326.htm",
+   "date": "2027-02-18",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "vote",
+   "cik": "0001500435",
+   "ticker": "GPRO",
+   "name": "GoPro, Inc.",
+   "filed": "2026-12-03",
+   "source": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026077117/a2026definitiveproxystatem.htm",
+   "date": "2027-02-18",
+   "was": "2027-01-04",
+   "notice": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026081609/a2026-12x31definitiveaddit.htm",
+   "noticeFiled": "2026-12-31",
+   "firstSeen": "2026-12-31",
+   "movedFrom": "2027-01-04",
+   "movedOn": "2026-12-31"
+  },
+  {
+   "kind": "fda",
+   "cik": "0000886163",
+   "ticker": "LGND",
+   "name": "Ligand Pharmaceuticals Inc",
+   "filed": "2026-10-30",
+   "source": "https://www.sec.gov/Archives/edgar/data/886163/000088616326000060/lgnd-20260930.htm",
+   "date": "2027-02-28",
    "firstSeen": "2026-12-31"
   },
   {
@@ -364,6 +546,16 @@
    "firstSeen": "2026-12-31"
   },
   {
+   "kind": "fda",
+   "cik": "0001398733",
+   "ticker": "AQST",
+   "name": "Aquestive Therapeutics, Inc.",
+   "filed": "2026-11-03",
+   "source": "https://www.sec.gov/Archives/edgar/data/1398733/000139873326000074/aqst-20260930.htm",
+   "date": "2027-03-29",
+   "firstSeen": "2026-12-31"
+  },
+  {
    "kind": "lockup",
    "ticker": "IAM",
    "name": "Iambic Therapeutics, Inc.",
@@ -379,6 +571,16 @@
    "filed": "2026-10-16",
    "source": "https://www.sec.gov/Archives/edgar/data/2143850/000110465926116636/tm2619715-10_424b4.htm",
    "date": "2027-04-13",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "fda",
+   "cik": "0001802768",
+   "ticker": "RPRX",
+   "name": "Royalty Pharma plc",
+   "filed": "2026-11-04",
+   "source": "https://www.sec.gov/Archives/edgar/data/1802768/000180276826000028/rprx-20260930.htm",
+   "date": "2027-04-23",
    "firstSeen": "2026-12-31"
   },
   {
@@ -418,6 +620,16 @@
    "firstSeen": "2026-12-31"
   },
   {
+   "kind": "fda",
+   "cik": "0001802768",
+   "ticker": "RPRX",
+   "name": "Royalty Pharma plc",
+   "filed": "2026-11-04",
+   "source": "https://www.sec.gov/Archives/edgar/data/1802768/000180276826000028/rprx-20260930.htm",
+   "date": "2027-05-27",
+   "firstSeen": "2026-12-31"
+  },
+  {
    "kind": "lockup",
    "ticker": "LIS",
    "name": "LIS Technologies Inc",
@@ -425,6 +637,1171 @@
    "source": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
    "date": "2027-06-14",
    "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "buyback",
+   "cik": "0001817358",
+   "ticker": "ASO",
+   "name": "Academy Sports & Outdoors, Inc.",
+   "filed": "2026-12-08",
+   "source": "https://www.sec.gov/Archives/edgar/data/1817358/000181735826000160/exhibit991pressreleaseq320.htm",
+   "date": "conditional",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "buyback",
+   "cik": "0000936395",
+   "ticker": "CIEN",
+   "name": "Ciena Corp",
+   "filed": "2026-12-10",
+   "source": "https://www.sec.gov/Archives/edgar/data/936395/000162828026078279/ex9912026q4earningspressre.htm",
+   "date": "conditional",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "buyback",
+   "cik": "0000012659",
+   "ticker": "HRB",
+   "name": "H&R Block Inc",
+   "filed": "2026-12-03",
+   "source": "https://www.sec.gov/Archives/edgar/data/12659/000001265926000049/investordaypressreleaseex9.htm",
+   "date": "conditional",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "buyback",
+   "cik": "0000056873",
+   "ticker": "KR",
+   "name": "Kroger Co",
+   "filed": "2026-12-03",
+   "source": "https://www.sec.gov/Archives/edgar/data/56873/000110465926134087/tm2630942d1_ex99-1.htm",
+   "date": "conditional",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "buyback",
+   "cik": "0001289419",
+   "ticker": "MORN",
+   "name": "Morningstar, Inc.",
+   "filed": "2026-12-04",
+   "source": "https://www.sec.gov/Archives/edgar/data/1289419/000128941926000060/a2026-12x04xxdecdividend.htm",
+   "date": "conditional",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "buyback",
+   "cik": "0000860731",
+   "ticker": "TYL",
+   "name": "Tyler Technologies Inc",
+   "filed": "2026-12-15",
+   "source": "https://www.sec.gov/Archives/edgar/data/860731/000086073126000060/tyl-20261215.htm",
+   "date": "conditional",
+   "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "buyback",
+   "cik": "0000106535",
+   "ticker": "WY",
+   "name": "Weyerhaeuser Co",
+   "filed": "2026-12-17",
+   "source": "https://www.sec.gov/Archives/edgar/data/106535/000010653526000017/wy-ex99_1.htm",
+   "date": "conditional",
+   "firstSeen": "2026-12-31"
   }
- ]
+ ],
+ "updates": [
+  {
+   "category": "lockup",
+   "id": "lockup-ant-2027-01-05",
+   "ticker": "ANT",
+   "state": "unconfirmed",
+   "text": "ANT: this lockup has its own terms, so the date was not rechecked."
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-buda-2027-01-07",
+   "ticker": "BUDA",
+   "state": "unconfirmed",
+   "text": "BUDA: this lockup has its own terms, so the date was not rechecked."
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-csqr-stdn-2027-01-11",
+   "ticker": "CSQR",
+   "state": "ok",
+   "text": "CSQR: fits 180 days after the prospectus filed 2026-07-16.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2105398/000110465926084293/tm264837-15_424b4.htm",
+   "filed": "2026-07-16"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-csqr-stdn-2027-01-11",
+   "ticker": "STDN",
+   "state": "ok",
+   "text": "STDN: fits 180 days after the prospectus filed 2026-07-16.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2086716/000121390026078747/ea0276071-13.htm",
+   "filed": "2026-07-16"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-ant-2027-01-19",
+   "ticker": "ANT",
+   "state": "unconfirmed",
+   "text": "ANT: this lockup has its own terms, so the date was not rechecked."
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-sctx-2027-01-19",
+   "ticker": "SCTX",
+   "state": "ok",
+   "text": "SCTX: fits 180 days after the prospectus filed 2026-07-27.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1853921/000119312526316503/d21355d424b4.htm",
+   "filed": "2026-07-27"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-jmke-ref-2027-01-25",
+   "ticker": "JMKE",
+   "state": "ok",
+   "text": "JMKE: fits 180 days after the prospectus filed 2026-07-31.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2127043/000119312526326453/project_70_424b4.htm",
+   "filed": "2026-07-31"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-jmke-ref-2027-01-25",
+   "ticker": "REF",
+   "state": "ok",
+   "text": "REF: fits 180 days after the prospectus filed 2026-07-30.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1787117/000110465926088733/tm2513004-17_424b4.htm",
+   "filed": "2026-07-30"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-apmd-2027-01-26",
+   "ticker": "APMD",
+   "state": "ok",
+   "text": "APMD: fits 180 days after the prospectus filed 2026-07-31.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1745648/000119312526328422/apmd_424b4.htm",
+   "filed": "2026-07-31"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-imc-2027-01-28",
+   "ticker": "IMC",
+   "state": "ok",
+   "text": "IMC: fits 180 days after the prospectus filed 2026-07-29.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2098395/000149315226035207/form424b4.htm",
+   "filed": "2026-07-29"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-atto-2027-01-31",
+   "ticker": "ATTO",
+   "state": "ok",
+   "text": "ATTO: fits 180 days after the prospectus filed 2026-08-05.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2058707/000119312526334997/d40469d424b4.htm",
+   "filed": "2026-08-05"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-feb1-cluster",
+   "ticker": "BRVE",
+   "state": "ok",
+   "text": "BRVE: fits 180 days after the prospectus filed 2026-08-06.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2131524/000162828026054354/braveheartbioinc-sx1a2.htm",
+   "filed": "2026-08-06"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-feb1-cluster",
+   "ticker": "IMC",
+   "state": "check",
+   "text": "IMC: 180 days after the prospectus is about 2027-01-24.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2098395/000149315226035207/form424b4.htm",
+   "filed": "2026-07-29"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-ant-2027-02-02",
+   "ticker": "ANT",
+   "state": "unconfirmed",
+   "text": "ANT: this lockup has its own terms, so the date was not rechecked."
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-feb2-cluster",
+   "ticker": "BLSM",
+   "state": "ok",
+   "text": "BLSM: fits 180 days after the prospectus filed 2026-08-07.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1839970/000119312526340215/d98958d424b4.htm",
+   "filed": "2026-08-07"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-feb2-cluster",
+   "ticker": "LTGO",
+   "state": "ok",
+   "text": "LTGO: fits 180 days after the prospectus filed 2026-08-07.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2056611/000119312526340329/d38775d424b4.htm",
+   "filed": "2026-08-07"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-feb2-cluster",
+   "ticker": "TP",
+   "state": "ok",
+   "text": "TP: fits 180 days after the prospectus filed 2026-08-07.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2104296/000121390026086641/ea0301091-424b4_ticket.htm",
+   "filed": "2026-08-07"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-feb7-cluster",
+   "ticker": "ADBT",
+   "state": "ok",
+   "text": "ADBT: fits 180 days after the prospectus filed 2026-08-12.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2084227/000149315226037407/form424b4.htm",
+   "filed": "2026-08-12"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-feb7-cluster",
+   "ticker": "FOIL",
+   "state": "ok",
+   "text": "FOIL: fits 180 days after the prospectus filed 2026-08-14.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2006960/000119312526351136/d476818d424b4.htm",
+   "filed": "2026-08-14"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-feb7-cluster",
+   "ticker": "VOGX",
+   "state": "ok",
+   "text": "VOGX: fits 180 days after the prospectus filed 2026-08-12.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1903784/000118518526003448/vogenx424b4081126.htm",
+   "filed": "2026-08-12"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-snsc-2027-02-11",
+   "ticker": "SNSC",
+   "state": "ok",
+   "text": "SNSC: fits 180 days after the prospectus filed 2026-08-13.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2101240/000121390026088617/ea0268485-18.htm",
+   "filed": "2026-08-13"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-etra-oig-2027-03-16",
+   "ticker": "ETRA",
+   "state": "ok",
+   "text": "ETRA: fits 180 days after the prospectus filed 2026-09-18.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2088082/000119312526395670/d61940d424b4.htm",
+   "filed": "2026-09-18"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-etra-oig-2027-03-16",
+   "ticker": "OIG",
+   "state": "ok",
+   "text": "OIG: fits 180 days after the prospectus filed 2026-09-21.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2124472/000162828026062794/orion180-424b4.htm",
+   "filed": "2026-09-21"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-spcx-2027-03-18",
+   "ticker": "SPCX",
+   "state": "unconfirmed",
+   "text": "SPCX: this lockup has its own terms, so the date was not rechecked."
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-adrx-2027-03-23",
+   "ticker": "ADRX",
+   "state": "ok",
+   "text": "ADRX: fits 180 days after the prospectus filed 2026-09-28.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1802369/000119312526403094/d903461d424b4.htm",
+   "filed": "2026-09-28"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-accv-2027-03-28",
+   "ticker": "ACCV",
+   "state": "ok",
+   "text": "ACCV: fits 180 days after the prospectus filed 2026-10-01.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2141406/000162828026064097/accelevationllc-424b4.htm",
+   "filed": "2026-10-01"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-apr6",
+   "ticker": "RTSN",
+   "state": "ok",
+   "text": "RTSN: fits 180 days after the prospectus filed 2026-10-09.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2002988/000121390026108587/ea0276911-10.htm",
+   "filed": "2026-10-09"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-apr6",
+   "ticker": "TRXB",
+   "state": "ok",
+   "text": "TRXB: fits 180 days after the prospectus filed 2026-10-09.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2139097/000119312526419203/project_dino_-_424b4.htm",
+   "filed": "2026-10-09"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-apr12",
+   "ticker": "AMRO",
+   "state": "ok",
+   "text": "AMRO: fits 180 days after the prospectus filed 2026-10-15.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2141616/000119312526422334/project_alchemy_-_424b4.htm",
+   "filed": "2026-10-15"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-apr12",
+   "ticker": "IAM",
+   "state": "ok",
+   "text": "IAM: fits 180 days after the prospectus filed 2026-10-15.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1997038/000119312526422865/iambic_inception_424b4.htm",
+   "filed": "2026-10-15"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-cty-2027-04-13",
+   "ticker": "CTY",
+   "state": "ok",
+   "text": "CTY: fits 180 days after the prospectus filed 2026-10-16.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2143850/000110465926116636/tm2619715-10_424b4.htm",
+   "filed": "2026-10-16"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-lyca-2027-04-20",
+   "ticker": "LYCA",
+   "state": "ok",
+   "text": "LYCA: fits 180 days after the prospectus filed 2026-10-23.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1806540/000162828026067048/lyciatherapeutics-424b4.htm",
+   "filed": "2026-10-23"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-apr27",
+   "ticker": "ASPE",
+   "state": "ok",
+   "text": "ASPE: fits 180 days after the prospectus filed 2026-10-30.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2124080/000119312526441782/elevation_424b4.htm",
+   "filed": "2026-10-30"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-apr27",
+   "ticker": "BBTX",
+   "state": "ok",
+   "text": "BBTX: fits 180 days after the prospectus filed 2026-10-30.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2044950/000162828026068563/bambusa-424b4.htm",
+   "filed": "2026-10-30"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-may11",
+   "ticker": "VVVV",
+   "state": "ok",
+   "text": "VVVV: fits 180 days after the prospectus filed 2026-11-16.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1907709/000114036126043938/ny20076472x18_424b4.htm",
+   "filed": "2026-11-16"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-may11",
+   "ticker": "WWB",
+   "state": "ok",
+   "text": "WWB: fits 180 days after the prospectus filed 2026-11-16.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2145089/000119312526461203/d111653d424b4.htm",
+   "filed": "2026-11-16"
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-exyn-2027-05-14",
+   "ticker": "EXYN",
+   "state": "unconfirmed",
+   "text": "EXYN: this lockup has its own terms, so the date was not rechecked."
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-spcx-2027-05-17",
+   "ticker": "SPCX",
+   "state": "unconfirmed",
+   "text": "SPCX: this lockup has its own terms, so the date was not rechecked."
+  },
+  {
+   "category": "lockup",
+   "id": "lockup-uptrend-2027-05-24",
+   "ticker": "—",
+   "state": "unconfirmed",
+   "text": "—: no prospectus was found, so the date was not rechecked."
+  },
+  {
+   "category": "lockup",
+   "id": "cond-ant-180",
+   "ticker": "ANT",
+   "state": "unconfirmed",
+   "text": "ANT: this lockup has its own terms, so the date was not rechecked."
+  },
+  {
+   "category": "fda",
+   "id": "fda-RHHBY-2027-01-10",
+   "ticker": "RHHBY",
+   "state": "unconfirmed",
+   "text": "This company does not file with the SEC, so the date was not rechecked."
+  },
+  {
+   "category": "fda",
+   "id": "fda-DYN-2027-01-21",
+   "ticker": "DYN",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-05.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1818794/000181879426000013/dyn-ex99_1.htm",
+   "filed": "2026-11-05"
+  },
+  {
+   "category": "fda",
+   "id": "fda-INSM-2027-01-28",
+   "ticker": "INSM",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-10-29.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1104506/000114036126041097/ef20084500_ex99-2.htm",
+   "filed": "2026-10-29"
+  },
+  {
+   "category": "fda",
+   "id": "fda-PRAX-2027-01-29",
+   "ticker": "PRAX",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-09.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000086/praxisq32026pr.htm",
+   "filed": "2026-11-09"
+  },
+  {
+   "category": "fda",
+   "id": "fda-PHAR-2027-01-30",
+   "ticker": "PHAR",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-10-27.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1828316/000182831626000049/a2026q3pressrelease.htm",
+   "filed": "2026-10-27"
+  },
+  {
+   "category": "fda",
+   "id": "fda-AGIO-2027-02-01",
+   "ticker": "AGIO",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-05.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1439222/000143922226000129/agio-110526xfyxex991earnin.htm",
+   "filed": "2026-11-05"
+  },
+  {
+   "category": "fda",
+   "id": "fda-GILD-2027-02-02",
+   "ticker": "GILD",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-10-30.",
+   "source": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/gild-20260930.htm",
+   "filed": "2026-10-30"
+  },
+  {
+   "category": "fda",
+   "id": "fda-BBIO-2027-02-04",
+   "ticker": "BBIO",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-10-29.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000033/bbio-20260930xex991.htm",
+   "filed": "2026-10-29"
+  },
+  {
+   "category": "fda",
+   "id": "fda-VSTM-2027-02-07",
+   "ticker": "VSTM",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-05.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1526119/000110465926123386/tm2628982d2_ex99-1.htm",
+   "filed": "2026-11-05"
+  },
+  {
+   "category": "fda",
+   "id": "fda-RHHBY-2027-02-09",
+   "ticker": "RHHBY",
+   "state": "unconfirmed",
+   "text": "This company does not file with the SEC, so the date was not rechecked."
+  },
+  {
+   "category": "fda",
+   "id": "fda-ARQT-2027-02-23",
+   "ticker": "ARQT",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-04.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1787306/000178730626000056/pressreleaseex991q32026.htm",
+   "filed": "2026-11-04"
+  },
+  {
+   "category": "fda",
+   "id": "fda-SGIOY-2027-02-23",
+   "ticker": "SGIOY",
+   "state": "unconfirmed",
+   "text": "This company does not file with the SEC, so the date was not rechecked."
+  },
+  {
+   "category": "fda",
+   "id": "fda-CGEM-2027-02-27",
+   "ticker": "CGEM",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-10.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1789972/000119312526454408/cgem-ex99_1.htm",
+   "filed": "2026-11-10"
+  },
+  {
+   "category": "fda",
+   "id": "fda-APMD-2027-02-28",
+   "ticker": "APMD",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-16.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1745648/000119312526462171/apmd-ex99_1.htm",
+   "filed": "2026-11-16"
+  },
+  {
+   "category": "fda",
+   "id": "fda-BMRN-2027-02-28",
+   "ticker": "BMRN",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-03.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1048477/000104847726000023/bmrn-20260930.htm",
+   "filed": "2026-11-03"
+  },
+  {
+   "category": "fda",
+   "id": "fda-PVLA-2027-02-28",
+   "ticker": "PVLA",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-12-15.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526496727/pvla-ex99_1.htm",
+   "filed": "2026-12-15"
+  },
+  {
+   "category": "fda",
+   "id": "fda-SRPT-2027-02-28",
+   "ticker": "SRPT",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-05.",
+   "source": "https://www.sec.gov/Archives/edgar/data/873303/000119312526449721/srpt-20260930.htm",
+   "filed": "2026-11-05"
+  },
+  {
+   "category": "fda",
+   "id": "fda-VRTX-2027-02-28",
+   "ticker": "VRTX",
+   "state": "unconfirmed",
+   "text": "This date was not found in the company's SEC filings."
+  },
+  {
+   "category": "fda",
+   "id": "fda-EXEL-2027-03-03",
+   "ticker": "EXEL",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-10-29.",
+   "source": "https://www.sec.gov/Archives/edgar/data/939767/000093976726000114/exel20260930exhibit991.htm",
+   "filed": "2026-10-29"
+  },
+  {
+   "category": "fda",
+   "id": "fda-NTLA-2027-03-10",
+   "ticker": "NTLA",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-05.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652130/000119312526448673/ntla-ex99_1.htm",
+   "filed": "2026-11-05"
+  },
+  {
+   "category": "fda",
+   "id": "fda-BMY-2027-03-11",
+   "ticker": "BMY",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-10-29.",
+   "source": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
+   "filed": "2026-10-29"
+  },
+  {
+   "category": "fda",
+   "id": "fda-AQST-2027-03-16",
+   "ticker": "AQST",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-12-23.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1398733/000139873326000082/corporatepowerpointprese.htm",
+   "filed": "2026-12-23"
+  },
+  {
+   "category": "fda",
+   "id": "fda-CORT-2027-03-17",
+   "ticker": "CORT",
+   "state": "unconfirmed",
+   "text": "This date was not found in the company's SEC filings."
+  },
+  {
+   "category": "fda",
+   "id": "fda-MRK-2027-03-22",
+   "ticker": "MRK",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-04.",
+   "source": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm",
+   "filed": "2026-11-04"
+  },
+  {
+   "category": "fda",
+   "id": "fda-AQST-2027-03-23",
+   "ticker": "AQST",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-03.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1398733/000139873326000073/q32026-ex991earningsrelease.htm",
+   "filed": "2026-11-03"
+  },
+  {
+   "category": "fda",
+   "id": "fda-GILD-2027-03-25",
+   "ticker": "GILD",
+   "state": "unconfirmed",
+   "text": "This date was not found in the company's SEC filings."
+  },
+  {
+   "category": "fda",
+   "id": "fda-UNCY-2027-03-25",
+   "ticker": "UNCY",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-16.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1766140/000121390026120261/ea031236501ex99-1.htm",
+   "filed": "2026-11-16"
+  },
+  {
+   "category": "fda",
+   "id": "fda-ETON-2027-03-29",
+   "ticker": "ETON",
+   "state": "check",
+   "text": "The company named this date in a filing of 2026-10-14, but not in its report of 2026-11-05.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1710340/000171034026000009/exhibit102_eton-ausonxxexc.htm",
+   "filed": "2026-11-05"
+  },
+  {
+   "category": "fda",
+   "id": "fda-COGT-2027-03-30",
+   "ticker": "COGT",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-12-30.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1622229/000119312526514026/d159866d8k.htm",
+   "filed": "2026-12-30"
+  },
+  {
+   "category": "fda",
+   "id": "fda-ATRA-2027-03-31",
+   "ticker": "ATRA",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-10.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1604464/000110465926125171/tmb-ex99d1.htm",
+   "filed": "2026-11-10"
+  },
+  {
+   "category": "fda",
+   "id": "fda-HRMY-2027-04-01",
+   "ticker": "HRMY",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-04.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1802665/000110465926122377/hrmy-ex99d1.htm",
+   "filed": "2026-11-04"
+  },
+  {
+   "category": "fda",
+   "id": "fda-OTSKY-2027-04-06",
+   "ticker": "OTSKY",
+   "state": "unconfirmed",
+   "text": "This company does not file with the SEC, so the date was not rechecked."
+  },
+  {
+   "category": "fda",
+   "id": "fda-INBX-2027-04-14",
+   "ticker": "INBX",
+   "state": "check",
+   "text": "The company named this date in a filing of 2026-08-13, but not in its report of 2026-11-13.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2007919/000200791926000059/inhibrx-20260930.htm",
+   "filed": "2026-11-13"
+  },
+  {
+   "category": "fda",
+   "id": "fda-JAZZ-2027-04-16",
+   "ticker": "JAZZ",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-02.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1232524/000123252426000057/jazz-20260930.htm",
+   "filed": "2026-11-02"
+  },
+  {
+   "category": "fda",
+   "id": "fda-MRK-2027-04-22",
+   "ticker": "MRK",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-04.",
+   "source": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm",
+   "filed": "2026-11-04"
+  },
+  {
+   "category": "fda",
+   "id": "fda-PHVS-2027-04-23",
+   "ticker": "PHVS",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-12.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1830487/000119312526456847/phvs-ex99_1.htm",
+   "filed": "2026-11-12"
+  },
+  {
+   "category": "fda",
+   "id": "fda-ORGO-2027-04-24",
+   "ticker": "ORGO",
+   "state": "check",
+   "text": "The company named this date in a filing of 2026-08-06, but not in its report of 2026-11-05.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1661181/000119312526449888/orgo-20260930.htm",
+   "filed": "2026-11-05"
+  },
+  {
+   "category": "fda",
+   "id": "fda-UTHR-2027-04-26",
+   "ticker": "UTHR",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-04.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1082554/000108255426000035/uthr-20260930.htm",
+   "filed": "2026-11-04"
+  },
+  {
+   "category": "fda",
+   "id": "fda-IMNM-2027-04-28",
+   "ticker": "IMNM",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-09.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1472012/000119312526453556/imnm-ex99_1.htm",
+   "filed": "2026-11-09"
+  },
+  {
+   "category": "fda",
+   "id": "fda-NICXF-2027-04-30",
+   "ticker": "NICXF",
+   "state": "unconfirmed",
+   "text": "This company does not file with the SEC, so the date was not rechecked."
+  },
+  {
+   "category": "fda",
+   "id": "fda-AXSM-2027-05-01",
+   "ticker": "AXSM",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-02.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1579428/000119312526443752/axsm-20260930.htm",
+   "filed": "2026-11-02"
+  },
+  {
+   "category": "fda",
+   "id": "fda-QURE-2027-05-01",
+   "ticker": "QURE",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-04.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1590560/000110465926122362/tm2628930d1_ex99-1.htm",
+   "filed": "2026-11-04"
+  },
+  {
+   "category": "fda",
+   "id": "fda-ARWR-2027-05-02",
+   "ticker": "ARWR",
+   "state": "unconfirmed",
+   "text": "This date was not found in the company's SEC filings."
+  },
+  {
+   "category": "fda",
+   "id": "fda-VERA-2027-05-03",
+   "ticker": "VERA",
+   "state": "unconfirmed",
+   "text": "This date was not found in the company's SEC filings."
+  },
+  {
+   "category": "fda",
+   "id": "fda-BBIO-2027-05-08",
+   "ticker": "BBIO",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-10-29.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000033/bbio-20260930xex991.htm",
+   "filed": "2026-10-29"
+  },
+  {
+   "category": "fda",
+   "id": "fda-BLTE-2027-05-12",
+   "ticker": "BLTE",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-20.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1889109/000110465926130425/tm2630348d1_ex99-1.htm",
+   "filed": "2026-11-20"
+  },
+  {
+   "category": "fda",
+   "id": "fda-BMY-2027-05-13",
+   "ticker": "BMY",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-10-29.",
+   "source": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
+   "filed": "2026-10-29"
+  },
+  {
+   "category": "fda",
+   "id": "fda-ZBIO-2027-05-27",
+   "ticker": "ZBIO",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-30.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1953926/000110465926132606/tm2630810d1_ex99-1.htm",
+   "filed": "2026-11-30"
+  },
+  {
+   "category": "fda",
+   "id": "fda-BMRN-2027-05-30",
+   "ticker": "BMRN",
+   "state": "ok",
+   "text": "The company named this date in a filing of 2026-11-03.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1048477/000104847726000023/bmrn-20260930.htm",
+   "filed": "2026-11-03"
+  },
+  {
+   "category": "fda",
+   "id": "fda-IDYA-2027-05-30",
+   "ticker": "IDYA",
+   "state": "unconfirmed",
+   "text": "This date was not found in the company's SEC filings."
+  },
+  {
+   "category": "dividend",
+   "id": "div-special-2027-01-07",
+   "ticker": "PGR",
+   "state": "unconfirmed",
+   "text": "PGR: this date was not found in SEC filings."
+  },
+  {
+   "category": "dividend",
+   "id": "div-special-2027-01-07",
+   "ticker": "CRCT",
+   "state": "ok",
+   "text": "CRCT: a filing of 2026-11-04 names this date.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1828962/000182896226000058/crct-20260930.htm",
+   "filed": "2026-11-04"
+  },
+  {
+   "category": "dividend",
+   "id": "div-large-2027-01-06",
+   "ticker": "JPM",
+   "state": "unconfirmed",
+   "text": "JPM: this date was not found in SEC filings."
+  },
+  {
+   "category": "dividend",
+   "id": "div-large-2027-01-08",
+   "ticker": "AXP",
+   "state": "unconfirmed",
+   "text": "AXP: this date was not found in SEC filings."
+  },
+  {
+   "category": "dividend",
+   "id": "div-large-2027-01-08",
+   "ticker": "MA",
+   "state": "unconfirmed",
+   "text": "MA: this date was not found in SEC filings."
+  },
+  {
+   "category": "dividend",
+   "id": "div-large-2027-01-08",
+   "ticker": "VZ",
+   "state": "unconfirmed",
+   "text": "VZ: this date was not found in SEC filings."
+  },
+  {
+   "category": "dividend",
+   "id": "div-special-2027-01-15",
+   "ticker": "BKE",
+   "state": "ok",
+   "text": "BKE: a filing of 2026-12-08 names this date.",
+   "source": "https://www.sec.gov/Archives/edgar/data/885245/000088524526000045/bke20261288-kdivex.htm",
+   "filed": "2026-12-08"
+  },
+  {
+   "category": "dividend",
+   "id": "div-special-2027-01-15",
+   "ticker": "FCX",
+   "state": "unconfirmed",
+   "text": "FCX: this date was not found in SEC filings."
+  },
+  {
+   "category": "dividend",
+   "id": "div-special-2027-01-15",
+   "ticker": "ABBV",
+   "state": "ok",
+   "text": "ABBV: a filing of 2026-11-03 names this date.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+   "filed": "2026-11-03"
+  },
+  {
+   "category": "dividend",
+   "id": "div-special-2027-01-15",
+   "ticker": "ABT",
+   "state": "unconfirmed",
+   "text": "ABT: this date was not found in SEC filings."
+  },
+  {
+   "category": "dividend",
+   "id": "div-large-2027-02-12",
+   "ticker": "LLY",
+   "state": "ok",
+   "text": "LLY: a filing of 2026-12-07 names this date.",
+   "source": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000127/lly-20261207.htm",
+   "filed": "2026-12-07"
+  },
+  {
+   "category": "dividend",
+   "id": "div-large-2027-02-12",
+   "ticker": "AMGN",
+   "state": "unconfirmed",
+   "text": "AMGN: this date was not found in SEC filings."
+  },
+  {
+   "category": "dividend",
+   "id": "div-large-2027-02-18",
+   "ticker": "MSFT",
+   "state": "unconfirmed",
+   "text": "MSFT: this date was not found in SEC filings."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-mu-open",
+   "ticker": "MU",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-nvda-open",
+   "ticker": "NVDA",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-dell-open",
+   "ticker": "DELL",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-lrcx-open",
+   "ticker": "LRCX",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-avgo-open",
+   "ticker": "AVGO",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-abnb-open",
+   "ticker": "ABNB",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-hpe-open",
+   "ticker": "HPE",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-mpc-open",
+   "ticker": "MPC",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-crh-open",
+   "ticker": "CRH",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-amp-open",
+   "ticker": "AMP",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-hwm-open",
+   "ticker": "HWM",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-rsg-open",
+   "ticker": "RSG",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-alg-open",
+   "ticker": "ALG",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-frd-open",
+   "ticker": "FRD",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "buyback",
+   "id": "buyback-lly-pending",
+   "ticker": "LLY",
+   "state": "unconfirmed",
+   "text": "No newer filing on this buyback since 2026-12-30."
+  },
+  {
+   "category": "index",
+   "id": "index-2027-01-04",
+   "ticker": "AXM",
+   "state": "ok",
+   "text": "AXM: confirmed by the S&P announcement of 2026-12-28.",
+   "source": "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices",
+   "filed": "2026-12-28"
+  },
+  {
+   "category": "index",
+   "id": "index-2027-01-04",
+   "ticker": "IONQ",
+   "state": "ok",
+   "text": "IONQ: confirmed by the S&P announcement of 2026-12-28.",
+   "source": "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices",
+   "filed": "2026-12-28"
+  },
+  {
+   "category": "index",
+   "id": "index-2027-01-04",
+   "ticker": "EQH",
+   "state": "ok",
+   "text": "EQH: confirmed by the S&P announcement of 2026-12-28.",
+   "source": "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices",
+   "filed": "2026-12-28"
+  },
+  {
+   "category": "index",
+   "id": "index-2027-01-05",
+   "ticker": "APTV",
+   "state": "ok",
+   "text": "APTV: confirmed by the S&P announcement of 2026-12-28.",
+   "source": "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices",
+   "filed": "2026-12-28"
+  },
+  {
+   "category": "index",
+   "id": "index-2027-01-05",
+   "ticker": "WRLD",
+   "state": "ok",
+   "text": "WRLD: confirmed by the S&P announcement of 2026-12-28.",
+   "source": "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices",
+   "filed": "2026-12-28"
+  },
+  {
+   "category": "index",
+   "id": "index-2027-01-05",
+   "ticker": "AVAH",
+   "state": "ok",
+   "text": "AVAH: confirmed by the S&P announcement of 2026-12-28.",
+   "source": "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices",
+   "filed": "2026-12-28"
+  },
+  {
+   "category": "index",
+   "id": "index-2027-01-05",
+   "ticker": "CSR",
+   "state": "ok",
+   "text": "CSR: confirmed by the S&P announcement of 2026-12-28.",
+   "source": "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices",
+   "filed": "2026-12-28"
+  }
+ ],
+ "ciks": {
+  "IMC": "0002098395",
+  "FOIL": "0002006960",
+  "SNSC": "0002101240",
+  "RTSN": "0002002988",
+  "TRXB": "0002139097",
+  "AMRO": "0002141616",
+  "LYCA": "0001806540",
+  "BBTX": "0002044950",
+  "—": null,
+  "SPCX": "0001181412",
+  "PGR": "0000080661",
+  "CRCT": "0001828962",
+  "JPM": "0000019617",
+  "AXP": "0000004962",
+  "MA": "0001141391",
+  "VZ": "0000732712",
+  "BKE": "0000885245",
+  "FCX": "0000831259",
+  "ABBV": "0001551152",
+  "ABT": "0000001800",
+  "LLY": "0000059478",
+  "AMGN": "0000318154",
+  "MSFT": "0000789019",
+  "MU": "0000723125",
+  "NVDA": "0001045810",
+  "DELL": "0001571996",
+  "LRCX": "0000707549",
+  "AVGO": "0001730168",
+  "ABNB": "0001559720",
+  "HPE": "0001645590",
+  "RHHBY": null,
+  "MPC": "0001510295",
+  "CRH": "0000849395",
+  "AMP": "0000820027",
+  "HWM": "0000004281",
+  "RSG": "0001060391",
+  "ALG": "0000897077",
+  "VSTM": "0001526119",
+  "FRD": "0000039092",
+  "SGIOY": null,
+  "VRTX": "0000875320",
+  "CCC": "0001818201",
+  "GFR": "0001966287",
+  "TRMK": "0000036146",
+  "CORT": "0001088856",
+  "HWC": "0000750577",
+  "SLN": "0001479615",
+  "MRVL": "0001835632",
+  "COGT": "0001622229",
+  "OTSKY": null,
+  "NICXF": null,
+  "ARWR": "0000879407",
+  "VERA": "0001831828",
+  "IDYA": "0001676725"
+ }
 }

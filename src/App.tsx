@@ -8,12 +8,23 @@ import {
   monthLabel,
   parseIso,
 } from './lib/calendar'
-import { CHECKED_ON } from './lib/fetched'
+import { CHECKS } from './lib/fetched'
 import { loadNotes, loadNotify, loadWatch, saveNotes, saveNotify, saveWatch } from './lib/storage'
 import { TYPE_LABELS, type CatalystEvent, type CatalystType, type Direction } from './types'
 import './App.css'
 
 const ALL_TYPES = Object.keys(TYPE_LABELS) as CatalystType[]
+
+const CHECK_LINES: [CatalystType, string][] = [
+  ['deal', 'Merger votes, moved meetings and closed deals, from SEC filings. Court hearings only when a filing names a new date.'],
+  ['lockup', 'Estimates from SEC prospectuses, and early releases. Lockups in stages are not rechecked.'],
+  ['fda', 'Dates that companies name in SEC filings, and approvals in openFDA. Companies that do not file with the SEC are not rechecked.'],
+  ['dividend', 'Record dates in SEC filings. Many companies announce regular dividends elsewhere; those say so in their notes.'],
+  ['buyback', 'New programs, offers to holders and newer figures, from SEC filings.'],
+  ['index', 'S&P index news. Nasdaq-100 changes are not checked automatically.'],
+  ['opec', 'Not checked automatically, because the OPEC site refuses automatic visitors. Last checked by hand on Dec 30, 2026.'],
+  ['opex', 'Calculated from a fixed rule.'],
+]
 
 function startOfMonth(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), 1)
@@ -24,7 +35,7 @@ function daysInMonth(year: number, month: number) {
 }
 
 function Badge({ event }: { event: CatalystEvent }) {
-  const text = event.movedFrom ? 'Moved' : event.dateStatus === 'needs checking' && event.type === 'deal' ? 'Check date' : event.isNew ? 'New' : ''
+  const text = event.movedFrom ? 'Moved' : event.dateStatus === 'needs checking' && !event.id.startsWith('sec-lockup') ? 'Check date' : event.isNew ? 'New' : ''
   return text ? <span className="badge">{text}</span> : null
 }
 
@@ -159,9 +170,17 @@ export default function App() {
             Each event has a buy, sell, or neutral lean from the Dec 30, 2026 research snapshot. These are not
             personalized trade instructions.
           </p>
-          {CHECKED_ON && (
-            <p className="muted">SEC filings last checked {formatLongDate(CHECKED_ON)}. New merger votes and lockup estimates are added every Monday, Wednesday and Friday.</p>
-          )}
+          <details className="checks">
+            <summary>When each kind of date was last checked</summary>
+            <ul>
+              {CHECK_LINES.map(([type, text]) => (
+                <li key={type}>
+                  <strong>{TYPE_LABELS[type]}:</strong> {CHECKS[type] ? `${formatLongDate(CHECKS[type])}. ` : ''}{text}
+                </li>
+              ))}
+            </ul>
+            <p>The checks run on Monday, Wednesday and Friday. If a source does not answer, its last good list and date stay.</p>
+          </details>
         </div>
         <div className="top-actions">
           <button type="button" onClick={regenerate}>

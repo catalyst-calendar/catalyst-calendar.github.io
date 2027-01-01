@@ -12,7 +12,7 @@ test('votes come from the words "held on", and doubtful ones are marked', async 
     if (query.get('q') === '"held on January 12, 2027"') return hits(row('1', 'ACME HOLDINGS LLC /DE/  (ACM, ACMW)', '2026-12-01'), row('2', 'Bolt Corp  (BLT)', '2026-12-02'), row('3', 'Private Co', '2026-12-02'))
     return hits()
   }
-  const votes = await findVotes('2026-12-31', { ask, days: 20 })
+  const votes = await findVotes('2026-12-31', { ask, ahead: 20 })
   assert.deepEqual(votes.map((vote) => [vote.ticker, vote.name, vote.date, !!vote.doubt]), [['ACM', 'Acme Holdings LLC', '2027-01-12', false], ['BLT', 'Bolt Corp', '2027-01-12', true]])
 })
 
