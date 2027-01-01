@@ -20,6 +20,8 @@ const PLIST = join(homedir(), 'Library/LaunchAgents', `${LABEL}.plist`)
 const DAYS = [1, 3, 5] // Monday, Wednesday and Friday
 const HOUR = 20 // in New York
 const DATA = 'src/data/fetched.json'
+// The sign-in of the gh tool renews itself. A password that the Mac saved for git can be out of date.
+const PUSH = ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', 'push', '--quiet', 'origin', 'main']
 
 /** The latest planned time that is not after `now`. New York's clock changes are taken from the system. */
 export function latestSlot(now) {
@@ -104,7 +106,7 @@ export function check(repo, { publish, run = call(repo) }) {
   }
   commit()
   try {
-    run('git', 'push', '--quiet', 'origin', 'main')
+    run('git', ...PUSH)
   } catch {
     // GitHub's own update was faster. Takes its list once, without asking S&P again. Never forces a push.
     newest()
@@ -112,7 +114,7 @@ export function check(repo, { publish, run = call(repo) }) {
     run('npm', 'ci', '--no-audit', '--no-fund')
     verify()
     commit()
-    run('git', 'push', '--quiet', 'origin', 'main')
+    run('git', ...PUSH)
   }
   return result
 }

@@ -69,8 +69,8 @@ test('it publishes after the tests, keeps what GitHub published meanwhile, and a
     assert.deepEqual(check(join(root, 'mac'), { publish: true, run }).found.map(({ ticker }) => ticker), ['AAA'])
     assert.deepEqual([published().events.map(({ ticker }) => ticker), published().checks.index, commits()], [['GIT', 'AAA'], '2027-01-04', 3])
     assert.equal(ran.filter((line) => line.startsWith('node')).length, 1)
-    assert.ok(ran.indexOf('npm run test') < ran.findIndex((line) => line.startsWith('git push')))
-    assert.ok(!ran.some((line) => line.startsWith('git push') && /force|-f\b|\+/.test(line)))
+    assert.ok(ran.indexOf('npm run test') < ran.findIndex((line) => /^git .*push --quiet/.test(line)))
+    assert.ok(!ran.some((line) => /^git .*push --quiet/.test(line) && /force|-f\b|\+/.test(line)))
   } finally {
     rmSync(root, { recursive: true })
   }

@@ -148,16 +148,8 @@ const BY_ID: Record<string, Call> = {
     'low',
   ),
 
-  'index-spx-proforma-2027-03-05': N(
-    'No official March 2027 S&P add/delete list exists yet. Candidate screens mention names such as SCCO, HEI, MDLN, and ALAB, but the committee has discretion and those are not trades. Stay neutral until S&P publishes the list. After the announcement, additions have a mechanical buy lean into the Mar 19 close; deletions have a mechanical sell lean.',
-    'high',
-  ),
   'index-ndx-announce-2027-03-12': N(
     'Nasdaq-100 March names are not announced. Neutral until the official list. After announcement, additions can see forced buying into the Mar 22 open.',
-    'high',
-  ),
-  'index-spx-effective-2027-03-19': N(
-    'The date is confirmed. The stocks are not. Neutral on the index itself. Once names are out, the directional lean is buy additions and sell deletions into the close, sized for how much was already priced in.',
     'high',
   ),
   'index-effective-2027-03-22': N(

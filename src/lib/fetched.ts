@@ -62,7 +62,16 @@ interface Fetched {
   updates: Update[]
 }
 
-const { checkedOn, checks, events: allEvents, updates: allUpdates, failed, quarters } = fetched as unknown as Fetched
+/** Plans found only by their wording are often wrong, so the page shows those whose filing was read and says so. By company number, with what the filing adds. */
+export const READ_PLANS: Record<string, { ticker?: string; note?: string }> = {
+  1166691: { ticker: 'CMCSA' }, 1800: {}, 2039072: { note: 'The company expects early February 2027.' }, 1840317: {}, 1026785: {}, 1861622: {}, 1577552: { note: 'The new company is to be listed in Hong Kong.' },
+  2148536: { note: 'The parent expects early February 2027.' },
+}
+export const shownPlans = (events: FetchedEvent[]) => events.filter(({ plan, cik }) => !plan || Number(cik) in READ_PLANS)
+
+const { checkedOn, checks, events: everyEvent, updates: allUpdates, failed, quarters } = fetched as unknown as Fetched
+
+const allEvents = shownPlans(everyEvent)
 
 export const CHECKED_ON: string = checkedOn
 /** The day of a try that got no answer, for each category that has not been checked since. */
@@ -141,7 +150,10 @@ function indexTitle({ name, ticker, action, index = '', from, to }: FetchedEvent
 
 /** A spin-off with every date and term that a filing states clearly. What is missing says so, and is not guessed. */
 function spinoffDraft(event: FetchedEvent): CatalystDraft {
-  const { parent, ratio, kept, doubt } = event
+  const { ratio, kept } = event
+  const read = READ_PLANS[Number(event.cik)]
+  const parent = event.parent && { ...event.parent, ...(event.plan && read?.ticker && { ticker: read.ticker }) }
+  const doubt = event.plan ? 'No registration of the new company was found yet.' : event.doubt
   const name = event.name.replace(/,? (Inc|Corp|Ltd|plc)\.?$/i, '')
   const from = parent?.name ?? 'its parent'
   const called = name ? `${name}${event.ticker ? ` (${event.ticker})` : ''}` : 'a new company'
@@ -159,7 +171,7 @@ function spinoffDraft(event: FetchedEvent): CatalystDraft {
     id: `sec-spinoff-${Number(event.cik)}`,
     date: event.date,
     type: 'spinoff',
-    title: event.plan ? `${from}${parent ? ` (${parent.ticker})` : ''}: possible spin-off, no date yet` : undated ? `${called}: planned spin-off from ${from}` : `${called} is spun off from ${from}`,
+    title: event.plan ? `${from}${parent ? ` (${parent.ticker})` : ''}: plans a spin-off, no date yet` : undated ? `${called}: planned spin-off from ${from}` : `${called} is spun off from ${from}`,
     companies: [
       ...(name ? [{ ticker: event.ticker || 'No ticker yet', name: event.name, detail: `New company, spun off from ${from}${parent ? ` (${parent.ticker})` : ''}` }] : []),
       ...(parent ? [{ ...parent, detail: 'Parent company' }] : []),
@@ -176,6 +188,7 @@ function spinoffDraft(event: FetchedEvent): CatalystDraft {
       ...(!undated && missing.length ? [`Not read from the filings: ${missing.join(', ')}.`] : []),
       undated ? (event.plan ? '' : 'The new company is registered with the SEC. No clear date was found yet.') : 'The board can still change or cancel it.',
       doubt ?? '',
+      (undated && read?.note) || '',
     ].filter(Boolean).join(' '),
     isNew: recent(event.firstSeen),
     ...(recent(event.movedOn) && { movedFrom: event.movedFrom }),

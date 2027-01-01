@@ -68,7 +68,9 @@ test('the page names who joins, who leaves, the parent and every known term', as
   const { createServer } = await import('vite')
   const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
   try {
-    const { fetchedEvents } = await vite.ssrLoadModule('/src/lib/fetched.ts')
+    const { fetchedEvents, shownPlans } = await vite.ssrLoadModule('/src/lib/fetched.ts')
+    // A plan that nobody has read in its filing is not shown.
+    assert.deepEqual(shownPlans([{ cik: '0001166691', plan: true }, { cik: '0001341170', plan: true }, { cik: '0001341170' }]).length, 2)
     const { generateCalendar } = await vite.ssrLoadModule('/src/lib/calendar.ts')
     const shared = { filed: '2026-12-16', source: 'https://example.com', firstSeen: '2026-12-16' }
     const index = (action, name, rest) => ({ ...shared, kind: 'index', ticker: 'KBR', name: 'KBR', date: '2027-01-22', action, index: name, ...rest })
@@ -77,7 +79,7 @@ test('the page names who joins, who leaves, the parent and every known term', as
     assert.deepEqual([moved.id, moved.title, moved.stance], ['sec-index-kbr-2027-01-22', 'KBR (KBR) moves up: S&P MidCap 400 to S&P 500', 'high-attention'])
     assert.deepEqual([axiom.id, axiom.type, axiom.title, axiom.companies.map(({ ticker }) => ticker)], ['sec-spinoff-11', 'spinoff', 'Axiom (AXM) is spun off from Flex Ltd.', ['AXM', 'FLEX']])
     assert.match(axiom.notes, /Record date: 2026-12-21.*1 new share for each FLEX share.*Not read from the filings: when-issued trading from, first regular trading day/)
-    assert.deepEqual([undated.date, undated.dateStatus, undated.title], ['conditional', 'conditional', 'Flex Ltd. (FLEX): possible spin-off, no date yet'])
+    assert.deepEqual([undated.date, undated.dateStatus, undated.title], ['conditional', 'conditional', 'Flex Ltd. (FLEX): plans a spin-off, no date yet'])
     const known = generateCalendar('2027-01-04', '2027-01-04').find(({ id }) => id === 'index-2027-01-04')
     assert.match(known.title, /AXM.*new to the S&P 500/)
   } finally {
