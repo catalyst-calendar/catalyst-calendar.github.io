@@ -4,10 +4,10 @@ const iso = (time) => new Date(time).toISOString().slice(0, 10)
 const add = (date, days) => iso(Date.parse(date) + days * DAY)
 const spoken = (date) => new Date(date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
-/** Asks the SEC slowly and tries again when it is busy. Throws when an answer stays missing, so a gap is never taken for "no events". */
-export async function askSec(url, { wait = 400, tries = 4 } = {}) {
+/** Asks the SEC slowly and tries again for about 100 seconds when it is busy, waiting twice as long each time. Throws when an answer stays missing, so a gap is never taken for "no events". */
+export async function askSec(url, { wait = 400, tries = 8 } = {}) {
   for (let turn = 1; ; turn++) {
-    await new Promise((done) => setTimeout(done, wait * turn))
+    await new Promise((done) => setTimeout(done, wait * 2 ** (turn - 1)))
     const response = await fetch(url, { headers: { 'user-agent': 'catalyst-calendar-updater/1.0' }, signal: AbortSignal.timeout(20000) }).catch(() => null)
     if (response?.ok) return response.json()
     if (turn === tries) throw new Error(`No answer from ${new URL(url).host} (${response?.status ?? 'no connection'})`)
