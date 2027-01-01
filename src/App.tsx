@@ -160,7 +160,7 @@ export default function App() {
             personalized trade instructions.
           </p>
           {CHECKED_ON && (
-            <p className="muted">SEC filings last checked {formatLongDate(CHECKED_ON)}. New merger votes and lockup estimates are added every day.</p>
+            <p className="muted">SEC filings last checked {formatLongDate(CHECKED_ON)}. New merger votes and lockup estimates are added every Monday, Wednesday and Friday.</p>
           )}
         </div>
         <div className="top-actions">

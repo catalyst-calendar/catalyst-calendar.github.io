@@ -21,9 +21,9 @@ Every push to `main` builds the app and publishes it to GitHub Pages through `.g
 
 Saved events and notes stay in each visitor's own browser. They are not uploaded or shared.
 
-## Daily update
+## Automatic update
 
-A GitHub job runs twice every morning (`npm run update`), saves what it finds in `src/data/fetched.json`, and publishes the page again:
+A GitHub job runs every Monday, Wednesday and Friday morning, with a second try later the same morning (`npm run update`), saves what it finds in `src/data/fetched.json`, and publishes the page again:
 
 - **Merger votes:** dates that merger proxies name with the words "held on", from the SEC's public search. A date is marked "Check date" when a later filing talks about moving the meeting.
 - **IPO lockups:** an estimate of 180 days after pricing, for new stocks whose prospectus mentions a 180-day lockup.
