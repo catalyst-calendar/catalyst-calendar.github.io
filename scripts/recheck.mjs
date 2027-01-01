@@ -47,6 +47,7 @@ export async function recheckDeals(known, votes, today, { ask = askSec, ciks = {
 
 const GOAL = ['goal date of DATE', 'action date of DATE', 'PDUFA date of DATE']
 const GOAL_MOVED = ['goal date to DATE', 'action date to DATE', 'PDUFA date to DATE']
+const APPROVED = '"FDA approves" OR "FDA approved" OR "FDA has approved" OR "FDA approval of" OR "approved by the FDA"'
 const REPORTS = '8-K,10-Q,10-K,6-K,20-F'
 const DRUG = /^(?:Oral )?([\w-]{5,})/
 
@@ -137,7 +138,12 @@ export async function checkFda(known, today, { ask = askSec, ciks = {}, ahead = 
     }
     // A date that the company itself replaced is not an event any more.
     if (later?.row.date) events.delete(key)
-    else if (later) event.doubt = later.text
+    else if (later) {
+      // Decisions can come months early. The company may have other drugs, so this stays a doubt.
+      const approval = latest(await search(ask, APPROVED, '8-K,6-K', add(event.filed, 1), today, event.cik))
+      event.doubt = approval ? `${later.text} A filing of ${approval.filed} talks about an FDA approval, so this may be decided already.` : later.text
+      if (approval) Object.assign(event, { notice: approval.source, noticeFiled: approval.filed })
+    }
   }
   return { events: [...events.values()], updates }
 }

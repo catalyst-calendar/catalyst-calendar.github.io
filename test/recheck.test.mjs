@@ -66,12 +66,16 @@ test('FDA dates: confirmed, moved, replaced, decided, new and not findable', asy
     doc('LATE', '2026-11-20', '6-K', 'The PDUFA date is now May 9, 2027'),
     doc('GONE', '2026-08-05', '10-Q', 'FDA goal date of February 3, 2027'),
     doc('GONE', '2026-11-05', '10-Q', 'The FDA review goes on.'),
+    doc('EARLY', '2026-08-05', '10-Q', 'FDA goal date of February 4, 2027'),
+    doc('EARLY', '2026-11-04', '10-Q', 'FDA matters'),
+    doc('EARLY', '2026-11-04', '8-K', 'Our drug was approved by the FDA in September.', ['2.02']),
   ]
   const approvals = [{ application_number: 'NDA1', products: [{ brand_name: 'X', active_ingredients: [{ name: 'DONEMAB' }] }], submissions: [{ submission_type: 'ORIG', submission_status: 'AP', submission_status_date: '20261231' }] }]
   const known = [event('fda', 'OKAY', '2027-02-01', 'Drugone'), event('fda', 'MOVE', '2027-02-02', 'Drugtwo'), event('fda', 'DONE', '2027-02-05', 'Donemab for X'), event('fda', 'ABROAD', '2027-02-06', 'Drugsix'), event('fda', 'LATE', '2027-05-09', 'Drugseven')]
   const { events, updates } = await checkFda(known, today, { ask: sec(docs, { approvals, LATE: 'LATE' }) })
   assert.deepEqual(states(updates), [['OKAY', 'ok', undefined], ['MOVE', 'moved', '2027-05-03'], ['DONE', 'done', undefined], ['ABROAD', 'unconfirmed', undefined], ['LATE', 'ok', undefined]])
-  assert.deepEqual(events.map(({ ticker, date, doubt }) => [ticker, date, !!doubt]).sort(), [['GONE', '2027-02-03', true], ['SWAP', '2027-05-12', false]])
+  assert.deepEqual(events.map(({ ticker, date, doubt }) => [ticker, date, !!doubt]).sort(), [['EARLY', '2027-02-04', true], ['GONE', '2027-02-03', true], ['SWAP', '2027-05-12', false]])
+  assert.deepEqual(events.filter(({ doubt }) => /decided already/.test(doubt)).map(({ ticker }) => ticker), ['EARLY'])
 })
 
 test('dividends: a record date confirms the day, another one is a doubt, and special ones are new', async () => {

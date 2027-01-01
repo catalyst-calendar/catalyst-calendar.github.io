@@ -58,7 +58,9 @@
    "filed": "2026-08-06",
    "source": "https://www.sec.gov/Archives/edgar/data/1811063/000119312526336646/nuvb-20260630.htm",
    "date": "2027-01-04",
-   "doubt": "The company named this date in a filing of 2026-08-06, but not in its report of 2026-11-04.",
+   "doubt": "The company named this date in a filing of 2026-08-06, but not in its report of 2026-11-04. A filing of 2026-11-04 talks about an FDA approval, so this may be decided already.",
+   "notice": "https://www.sec.gov/Archives/edgar/data/1811063/000119312526447321/d371447dex991.htm",
+   "noticeFiled": "2026-11-04",
    "firstSeen": "2026-12-31"
   },
   {
@@ -133,7 +135,9 @@
    "filed": "2026-08-04",
    "source": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000079/ibrx-20260630.htm",
    "date": "2027-01-06",
-   "doubt": "The company named this date in a filing of 2026-08-04, but not in its report of 2026-11-09.",
+   "doubt": "The company named this date in a filing of 2026-08-04, but not in its report of 2026-11-09. A filing of 2026-11-09 talks about an FDA approval, so this may be decided already.",
+   "notice": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000091/ibrx-20261198xkexhibit991.htm",
+   "noticeFiled": "2026-11-09",
    "firstSeen": "2026-12-31"
   },
   {
