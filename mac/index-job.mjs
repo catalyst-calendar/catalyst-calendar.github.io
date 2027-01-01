@@ -151,7 +151,7 @@ export function plist(now = new Date()) {
   const text = (value) => `<string>${value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</string>`
   const slots = [...new Set(Array.from({ length: 7 }, (_, at) => latestSlot(new Date(now.valueOf() + at * 864e5)).valueOf()))].slice(-3).map((time) => new Date(time))
   const times = slots.map((slot) => `<dict><key>Weekday</key><integer>${slot.getDay()}</integer><key>Hour</key><integer>${slot.getHours()}</integer><key>Minute</key><integer>${slot.getMinutes()}</integer></dict>`)
-  const path = [dirname(process.execPath), '/opt/homebrew/bin', '/usr/local/bin', '/usr/bin', '/bin'].join(':')
+  const path = [dirname(process.execPath), join(homedir(), '.local/bin'), '/opt/homebrew/bin', '/usr/local/bin', '/usr/bin', '/bin'].join(':')
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
@@ -183,6 +183,9 @@ const commands = {
     if (!existsSync(REPO)) execFileSync('git', ['clone', '--quiet', REMOTE, REPO], { stdio: 'inherit' })
     call(REPO)('git', 'fetch', '--quiet', 'origin', 'main')
     call(REPO)('git', 'checkout', '--quiet', '--force', '-B', 'main', 'origin/main')
+    // The timer has fewer folders to look in than a terminal, so its sign-in is tried the same way.
+    const path = plist().match(/<key>PATH<\/key><string>([^<]*)/)[1]
+    execFileSync('git', [...PUSH.slice(0, 4), 'push', '--dry-run', '--quiet', 'origin', 'HEAD:refs/heads/sign-in-test'], { cwd: REPO, stdio: 'pipe', env: { HOME: homedir(), USER: process.env.USER, PATH: path, GIT_TERMINAL_PROMPT: '0' } })
     if (!existsSync(join(REPO, 'mac/index-job.mjs'))) throw new Error('This job is not on main yet. Publish it first.')
     // The first check is at the next planned time, not now.
     if (!existsSync(STATE)) writeFileSync(STATE, `${JSON.stringify({ done: new Date().toISOString(), result: 'installed', failures: 0 })}\n`)
