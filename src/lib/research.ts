@@ -363,6 +363,7 @@ const BY_ID: Record<string, Call> = {
 
 function fallback(event: CatalystDraft): Call {
   if (event.id.startsWith('sec-')) return N('Found automatically and not researched yet, so there is no buy or sell lean.', 'low')
+  if (event.id.startsWith('index-sp-')) return N('This is an expected day, not an announced one. No companies are known yet, so there is no lean.', 'low')
   if (event.type === 'fda') {
     return N(
       'FDA goal dates are binary. Approval is often partly priced in, and a rejection can gap a smaller stock. Without a fresh company-specific setup, the pre-event call is neutral. Recheck the filing, cash runway, and whether the stock already ran into the date.',

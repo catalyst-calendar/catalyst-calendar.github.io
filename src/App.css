@@ -346,6 +346,8 @@ textarea {
 /* Each type and direction only sets its accent; components decide how to use it. */
 .buyback,
 .chip.buyback { --accent: #c9842a; }
+.spinoff,
+.chip.spinoff { --accent: #38c0c8; }
 .index,
 .chip.index { --accent: #4d8dff; }
 .lockup,

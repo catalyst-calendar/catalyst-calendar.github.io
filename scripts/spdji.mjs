@@ -25,6 +25,16 @@ export function readChanges(html) {
   })
 }
 
+/** Marks a company that one notice takes out of an index and puts into another. `from` is null when the notice shows only the joining. */
+export function withMoves(changes) {
+  const other = (change, action) => changes.find((one) => one.ticker === change.ticker && one.index !== change.index && one.action === action)
+  return changes.map((change) => {
+    if (change.action === 'Addition') return { ...change, from: other(change, 'Deletion')?.index ?? null }
+    const to = other(change, 'Addition')?.index
+    return to ? { ...change, to } : change
+  })
+}
+
 /** Announced index changes that are still ahead. The feed is short, so changes already on the list are kept. */
 export async function findIndexChanges(known, before, today, { ask = askSpdji } = {}) {
   const items = [...(await ask(FEED)).matchAll(/<item>(.*?)<\/item>/gs)].map(([, item]) => ({
@@ -41,7 +51,8 @@ export async function findIndexChanges(known, before, today, { ask = askSpdji } 
     const page = await ask(link)
     // Corrections can be about other news, without a table.
     if (correction && !/Effective Date/.test(page)) continue
-    for (const change of readChanges(page)) changes.set(change.ticker + change.index, { kind: 'index', ...change, filed: filed.toISOString().slice(0, 10), source: link })
+    const quarterly = /quarterly rebalance/i.test(plain(page))
+    for (const change of withMoves(readChanges(page))) changes.set(change.ticker + change.index, { kind: 'index', ...change, ...(quarterly && { quarterly }), filed: filed.toISOString().slice(0, 10), source: link })
   }
   const researched = known.filter((event) => event.type === 'index')
   const has = (event, ticker) => event.companies.some((company) => company.ticker === ticker)
@@ -53,5 +64,5 @@ export async function findIndexChanges(known, before, today, { ask = askSpdji } 
     const same = ours.find((event) => event.date === change.date)
     updates.push({ id: (same ?? ours[0]).id, ticker: change.ticker, state: same ? 'ok' : 'check', text: same ? `${change.ticker}: confirmed by the S&P announcement of ${change.filed}.` : `${change.ticker}: the S&P announcement of ${change.filed} says ${change.date}.`, source: change.source, filed: change.filed })
   }
-  return { events: ahead.filter((change) => !researched.some((event) => has(event, change.ticker) && event.date === change.date)), updates }
+  return { announced: ahead, events: ahead.filter((change) => !researched.some((event) => has(event, change.ticker) && event.date === change.date)), updates }
 }

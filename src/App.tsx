@@ -7,8 +7,9 @@ import {
   iso,
   monthLabel,
   parseIso,
+  quarterNote,
 } from './lib/calendar'
-import { CHECKS } from './lib/fetched'
+import { CHECKS, FAILED, QUARTERS } from './lib/fetched'
 import { loadNotes, loadNotify, loadWatch, saveNotes, saveNotify, saveWatch } from './lib/storage'
 import { TYPE_LABELS, type CatalystEvent, type CatalystType, type Direction } from './types'
 import './App.css'
@@ -21,7 +22,8 @@ const CHECK_LINES: [CatalystType, string][] = [
   ['fda', 'Dates that companies name in SEC filings, and approvals in openFDA. Companies that do not file with the SEC are not rechecked.'],
   ['dividend', 'Record dates in SEC filings. Many companies announce regular dividends elsewhere; those say so in their notes.'],
   ['buyback', 'New programs, offers to holders and newer figures, from SEC filings.'],
-  ['index', 'S&P index news, read only when the update is run by hand, because S&P refuses the automatic job. Quarterly rebalance days are calculated. Nasdaq-100 changes are not checked.'],
+  ['spinoff', 'New companies registered with the SEC, and dates named in filings. A spin-off registered in another way can be missed. Plans without a date are listed under "No fixed date yet".'],
+  ['index', 'S&P index news, read only when the update is run on a computer, because S&P refuses the automatic job. Changes announced after this day are missing. Quarterly rebalance days are calculated. Nasdaq-100 changes are not checked.'],
   ['opec', 'Not checked automatically, because the OPEC site refuses automatic visitors. Last checked by hand on Dec 30, 2026.'],
   ['opex', 'Calculated from a fixed rule.'],
 ]
@@ -33,6 +35,17 @@ function startOfMonth(date: Date) {
 function daysInMonth(year: number, month: number) {
   return new Date(year, month + 1, 0).getDate()
 }
+
+/** Everything a person may search for: names, tickers, parents, indexes and notes. */
+const matches = (event: CatalystEvent, query: string) =>
+  [event.title, event.recommendation, event.analysis, event.direction, event.notes ?? '', TYPE_LABELS[event.type], ...event.companies.map((company) => `${company.ticker} ${company.name} ${company.detail ?? ''}`)]
+    .join(' ')
+    .toLowerCase()
+    .includes(query)
+
+/** Spin-offs, and index changes that name a company. SPX and NDX stand for a whole index. */
+const isNewcomer = (event: CatalystEvent) =>
+  event.type === 'spinoff' || (event.type === 'index' && event.companies.some((company) => !['SPX', 'NDX'].includes(company.ticker)))
 
 function Badge({ event }: { event: CatalystEvent }) {
   const text = event.movedFrom ? 'Moved' : event.dateStatus === 'needs checking' && !event.id.startsWith('sec-lockup') ? 'Check date' : event.isNew ? 'New' : ''
@@ -66,17 +79,7 @@ export default function App() {
     return events.filter((event) => {
       if (!types.includes(event.type)) return false
       if (!directions.includes(event.direction)) return false
-      if (!q) return true
-      const hay = [
-        event.title,
-        event.recommendation,
-        event.analysis,
-        event.direction,
-        event.companies.map((company) => `${company.ticker} ${company.name}`).join(' '),
-      ]
-        .join(' ')
-        .toLowerCase()
-      return hay.includes(q)
+      return !q || matches(event, q)
     })
   }, [events, query, types, directions])
 
@@ -87,16 +90,19 @@ export default function App() {
       list.push(event)
       map.set(event.date, list)
     }
+    // The day cell shows only a few marks, so new companies come first.
+    for (const list of map.values()) list.sort((a, b) => Number(isNewcomer(b)) - Number(isNewcomer(a)))
     return map
   }, [filtered])
 
   const today = iso(new Date())
   const todayEvents = filtered.filter((event) => event.date === today)
   const upcoming = filtered.filter((event) => event.date >= today).slice(0, 8)
+  const newcomers = events.filter((event) => isNewcomer(event) && event.date >= today)
   const selectedEvents = byDate.get(selectedDate) ?? []
   const selected = filtered.find((event) => event.id === selectedId) ?? selectedEvents[0] ?? null
   const undated = conditionalEvents().filter(
-    (event) => directions.includes(event.direction) && types.includes(event.type),
+    (event) => directions.includes(event.direction) && types.includes(event.type) && matches(event, query.trim().toLowerCase()),
   )
 
   useEffect(() => {
@@ -166,9 +172,12 @@ export default function App() {
           <p className="eyebrow">Scheduled catalysts · dates first</p>
           <h1>Catalyst Calendar</h1>
           <p className="lede">
-            Window of material buybacks, index changes, lockups, dividends, FDA dates, merger votes, OpEx, and OPEC+ oil-production meetings.
+            Window of material buybacks, spin-offs, index changes, lockups, dividends, FDA dates, merger votes, OpEx, and OPEC+ oil-production meetings.
             Each event has a buy, sell, or neutral lean from the Dec 30, 2026 research snapshot. These are not
             personalized trade instructions.
+          </p>
+          <p className="lede">
+            <strong>S&amp;P index news last checked: {formatLongDate(CHECKS.index)}.</strong>{FAILED.index ? ` S&P did not answer on ${formatLongDate(FAILED.index)}, so newer changes may be missing.` : ''} Spin-offs last checked: {CHECKS.spinoff ? formatLongDate(CHECKS.spinoff) : 'not yet'}.
           </p>
           <details className="checks">
             <summary>When each kind of date was last checked</summary>
@@ -321,7 +330,7 @@ export default function App() {
                     {event.title} <Badge event={event} />
                   </strong>
                   <em>
-                    {event.direction.toUpperCase()} · {event.companies.map((company) => company.ticker).join(', ')}
+                    {event.direction.toUpperCase()} · {event.companies.map((company) => company.ticker).join(', ') || 'companies not known yet'}
                   </em>
                 </button>
               ))}
@@ -347,13 +356,56 @@ export default function App() {
                     <small>
                       {TYPE_LABELS[event.type]}
                       {event.timeEt ? ` · ${event.timeEt} ET` : ''}
-                      {` · ${event.direction.toUpperCase()} · ${event.companies.map((company) => company.ticker).join(', ')}`}
+                      {` · ${event.direction.toUpperCase()} · ${event.companies.map((company) => company.ticker).join(', ') || 'companies not known yet'}`}
                     </small>
                   </span>
                 </button>
               ))
             )}
           </section>
+
+          <article className="side-card">
+            <h3>New companies and index changes</h3>
+            {newcomers.length === 0 && <p className="muted">None in this window.</p>}
+            {newcomers.map((event) => (
+              <button
+                key={event.id}
+                type="button"
+                className="upcoming"
+                onClick={() => {
+                  setQuery('')
+                  setTypes((current) => (current.includes(event.type) ? current : [...current, event.type]))
+                  setDirections((current) => (current.includes(event.direction) ? current : [...current, event.direction]))
+                  setSelectedDate(event.date)
+                  setSelectedId(event.id)
+                  setCursor(startOfMonth(parseIso(event.date)))
+                }}
+              >
+                <span>
+                  {formatLongDate(event.date)} · {TYPE_LABELS[event.type]}
+                </span>
+                <strong>
+                  {event.title} <Badge event={event} />
+                </strong>
+              </button>
+            ))}
+          </article>
+
+          <article className="side-card">
+            <h3>S&amp;P quarterly changes (estimates)</h3>
+            <p className="muted">
+              S&amp;P 500, MidCap 400 and SmallCap 600 usually change together. These days come from a fixed rule and are not confirmed by S&amp;P. Other changes can come at any time, with about 5 to 6 days&apos; notice.
+            </p>
+            {QUARTERS.map((quarter) => (
+              <div key={quarter.quarter} className="undated">
+                <strong>Change {formatLongDate(quarter.change)}</strong>
+                <p>
+                  {quarter.state === 'expected' ? `Notice expected ${formatLongDate(quarter.notice)}. ` : ''}
+                  {quarterNote(quarter)}
+                </p>
+              </div>
+            ))}
+          </article>
         </main>
 
         <aside>
@@ -375,6 +427,7 @@ export default function App() {
                 {watch.includes(selected.id) ? 'Watching for later research' : 'Save for later research'}
               </button>
               <h3>Companies / instruments</h3>
+              {selected.companies.length === 0 && <p className="muted">Not known yet.</p>}
               <ul>
                 {selected.companies.map((company) => (
                   <li key={`${company.ticker}-${company.name}`}>
@@ -450,7 +503,12 @@ export default function App() {
                 <strong>
                   {event.direction.toUpperCase()} · {event.title}
                 </strong>
-                <p>{event.analysis}</p>
+                <p>{event.type === 'spinoff' ? event.notes : event.analysis}</p>
+                {event.type === 'spinoff' && (
+                  <a href={event.sources[0].url} target="_blank" rel="noreferrer">
+                    {event.sources[0].label}
+                  </a>
+                )}
               </div>
             ))}
           </article>

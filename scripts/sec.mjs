@@ -142,12 +142,13 @@ export async function findLockups(today, { ask = askSec } = {}) {
 
 /** Remembers when each event was first seen and notes a changed date. */
 export function merge(before, found, today) {
-  const key = (event) => `${event.kind}:${event.ticker}${event.kind === 'fda' || event.kind === 'index' ? `:${event.date}` : ''}`
+  // A new company has no ticker at first, so a spin-off is known by its SEC number.
+  const key = (event) => `${event.kind}:${event.kind === 'spinoff' ? event.cik : event.ticker}${event.kind === 'fda' || event.kind === 'index' ? `:${event.date}${event.index ?? ''}` : ''}`
   const old = new Map(before.map((event) => [key(event), event]))
   return found
     .map((event) => {
       const known = old.get(key(event))
-      const from = known ? known.date !== event.date && known.date : event.was
+      const from = known ? known.date !== event.date && known.date !== 'conditional' && known.date : event.was
       const moved = from ? { movedFrom: from, movedOn: today } : known?.movedFrom && { movedFrom: known.movedFrom, movedOn: known.movedOn }
       return { ...event, firstSeen: known?.firstSeen ?? today, ...moved }
     })

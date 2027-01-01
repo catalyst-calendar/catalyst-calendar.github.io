@@ -1,5 +1,6 @@
 export type CatalystType =
   | 'buyback'
+  | 'spinoff'
   | 'index'
   | 'lockup'
   | 'dividend'
@@ -49,7 +50,8 @@ export type CatalystDraft = Omit<CatalystEvent, 'direction' | 'confidence' | 'an
 
 export const TYPE_LABELS: Record<CatalystType, string> = {
   buyback: 'Buyback',
-  index: 'Index rebalance',
+  spinoff: 'Spin-off',
+  index: 'Index change',
   lockup: 'IPO lockup',
   dividend: 'Dividend',
   fda: 'FDA / PDUFA',

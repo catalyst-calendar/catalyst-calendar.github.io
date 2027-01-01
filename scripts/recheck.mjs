@@ -200,7 +200,8 @@ export async function checkBuybacks(known, today, { ask = askSec, ciks = {}, ahe
     else updates.push(note(event, ticker, 'unconfirmed', `No newer filing on this buyback since ${SNAPSHOT}.`))
   }
   const events = new Map()
-  const offers = await namedDates(ask, TENDER, days(today, add(today, ahead)), 'SC TO-I,SC TO-I/A', add(today, -90), today)
+  // The search adds amendments by itself. Asking for them by name leaves the first filings out.
+  const offers = await namedDates(ask, TENDER, days(today, add(today, ahead)), 'SC TO-I', add(today, -90), today)
   for (const { cik, ticker, name, filed, source, date } of offers) {
     const old = events.get(ticker)
     if (!old || old.filed < filed) events.set(ticker, { kind: 'tender', cik, ticker, name, filed, source, date })

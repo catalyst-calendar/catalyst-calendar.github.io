@@ -1,6 +1,6 @@
 import { ADDED_CONDITIONAL, ADDED_EVENTS } from '../data/catalystAdds'
 import { COMPANY_EVENTS, CONDITIONAL_EVENTS } from '../data/companyEvents'
-import { fetchedEvents, withWarnings } from './fetched'
+import { fetchedEvents, QUARTERS, withWarnings, type Quarter } from './fetched'
 import { enrichEvent } from './research'
 import type { CatalystDraft, CatalystEvent } from '../types'
 
@@ -156,6 +156,54 @@ function rebalanceEvents(start: string, end: string, researched: CatalystDraft[]
   return events
 }
 
+const INDEXES = 'S&P 500, MidCap 400 and SmallCap 600'
+
+/** What is known about an expected quarterly change. It never looks current when the notice should be out already. */
+export function quarterNote({ notice, change, state, checked }: Quarter): string {
+  const [year, month] = change.split('-').map(Number)
+  const lastTrade = expirationDay(year, month - 1)
+  return [
+    state === 'not found' && `The expected notice day, ${formatLongDate(notice)}, has passed, and no S&P notice was found in the news read on ${formatLongDate(checked ?? '')}.`,
+    state === 'not checked' && `The expected notice day, ${formatLongDate(notice)}, has passed, but S&P's news could not be read since then${checked ? ` (last read on ${formatLongDate(checked)})` : ''}. The notice may be out already.`,
+    lastTrade !== iso(thirdFriday(year, month - 1)) && `Less certain: the Friday before looks like a market holiday, so the last trading day before the change would be ${formatLongDate(lastTrade)}.`,
+  ].filter(Boolean).join(' ')
+}
+
+/** The expected days, one for the notice and one for the change. The list holds no quarter that S&P has announced. */
+export function quarterEvents(quarters: Quarter[] = QUARTERS): CatalystDraft[] {
+  return quarters.flatMap((quarter) => {
+    const shared = {
+      type: 'index' as const,
+      companies: [],
+      dateStatus: 'needs checking' as const,
+      stance: 'watch' as const,
+      researchNext: ['The S&P notice'],
+      sources: [{ label: 'S&P DJI index news', url: 'https://www.spglobal.com/spdji/en/media-center/news-announcements/' }],
+      notes: `ESTIMATED from a fixed rule, not confirmed by S&P. ${quarterNote(quarter)} Other changes can come at any time, with about 5 to 6 days' notice.`.replace('  ', ' '),
+    }
+    return [
+      ...(quarter.state === 'expected'
+        ? [{
+            ...shared,
+            id: `index-sp-notice-${quarter.quarter}`,
+            date: quarter.notice,
+            title: `${INDEXES}: notice of quarterly changes expected after the close (estimate)`,
+            recommendation: 'Read the S&P news after the close. The companies are not known before.',
+            whyItMatters: `S&P usually names the quarterly changes 17 days before they start. The change is expected on ${formatLongDate(quarter.change)}.`,
+          }]
+        : []),
+      {
+        ...shared,
+        id: `index-sp-change-${quarter.quarter}`,
+        date: quarter.change,
+        title: `${INDEXES}: quarterly changes expected before the open (estimate${quarter.state === 'expected' ? '' : quarter.state === 'not found' ? ', notice not found' : ', notice not checked'})`,
+        recommendation: 'Wait for the S&P notice. The companies are not known before.',
+        whyItMatters: 'The three indexes usually change together before the open on the Monday after the third Friday of the last month of a quarter.',
+      },
+    ]
+  })
+}
+
 const researchedEvents = () => withWarnings([...COMPANY_EVENTS, ...ADDED_EVENTS, ...CONDITIONAL_EVENTS, ...ADDED_CONDITIONAL])
 
 export function generateCalendar(start: string, end: string): CatalystEvent[] {
@@ -163,6 +211,7 @@ export function generateCalendar(start: string, end: string): CatalystEvent[] {
   const dated = [
     ...researched,
     ...fetchedEvents(researched),
+    ...quarterEvents(),
     ...rebalanceEvents(start, end, researched),
     ...opecEvents(),
     ...opexEvents(start, end),

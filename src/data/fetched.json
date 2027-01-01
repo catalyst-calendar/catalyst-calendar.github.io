@@ -1,36 +1,15 @@
 {
- "checkedOn": "2026-12-31",
+ "checkedOn": "2027-01-01",
  "checks": {
-  "deal": "2026-12-31",
-  "lockup": "2026-12-31",
-  "fda": "2026-12-31",
-  "dividend": "2026-12-31",
-  "buyback": "2026-12-31",
-  "index": "2026-12-31"
+  "deal": "2027-01-01",
+  "lockup": "2027-01-01",
+  "fda": "2027-01-01",
+  "dividend": "2027-01-01",
+  "buyback": "2027-01-01",
+  "spinoff": "2027-01-01",
+  "index": "2027-01-01"
  },
  "events": [
-  {
-   "kind": "dividend",
-   "cik": "0001655050",
-   "ticker": "BCSF",
-   "name": "Bain Capital Specialty Finance, Inc.",
-   "filed": "2026-12-14",
-   "source": "https://www.sec.gov/Archives/edgar/data/1655050/000119312526495950/bcsf-ex99_1.htm",
-   "date": "2026-12-31",
-   "doubt": "The filing has a regular dividend too, so read which one this date is for.",
-   "firstSeen": "2026-12-31"
-  },
-  {
-   "kind": "dividend",
-   "cik": "0001747777",
-   "ticker": "OTF",
-   "name": "Blue Owl Technology Finance Corp.",
-   "filed": "2026-11-04",
-   "source": "https://www.sec.gov/Archives/edgar/data/1747777/000174777726000037/exhibit991pressrelease-ann.htm",
-   "date": "2026-12-31",
-   "doubt": "The filing has a regular dividend too, so read which one this date is for.",
-   "firstSeen": "2026-12-31"
-  },
   {
    "kind": "lockup",
    "ticker": "COPR",
@@ -49,6 +28,26 @@
    "source": "https://www.sec.gov/Archives/edgar/data/1401521/000140152126000047/acic-ex99_1.htm",
    "date": "2027-01-04",
    "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0002130999",
+   "ticker": "AXM",
+   "name": "Axiom Solutions International, Inc.",
+   "parent": {
+    "ticker": "FLEX",
+    "name": "Flex Ltd."
+   },
+   "filed": "2026-12-14",
+   "source": "https://www.sec.gov/Archives/edgar/data/866374/000119312526495915/d176167dex991.htm",
+   "date": "2027-01-04",
+   "distribution": "2027-01-04",
+   "trading": "2027-01-04",
+   "record": "2026-12-21",
+   "whenIssued": "2026-12-28",
+   "ratio": 1,
+   "kept": 12,
+   "firstSeen": "2027-01-01"
   },
   {
    "kind": "fda",
@@ -74,12 +73,32 @@
    "firstSeen": "2026-12-31"
   },
   {
+   "kind": "spinoff",
+   "cik": "0002101664",
+   "ticker": "TZIC",
+   "name": "Trinzic, Inc.",
+   "parent": {
+    "ticker": "KBR",
+    "name": "Kbr, Inc."
+   },
+   "filed": "2026-12-16",
+   "source": "https://www.sec.gov/Archives/edgar/data/1357615/000114036126048343/ef20087755_ex99-1.htm",
+   "date": "2027-01-04",
+   "distribution": "2027-01-04",
+   "trading": "2027-01-04",
+   "record": "2026-12-28",
+   "whenIssued": "2026-12-29",
+   "ratio": 2,
+   "firstSeen": "2027-01-01"
+  },
+  {
    "kind": "index",
    "date": "2027-01-04",
    "index": "S&P SmallCap 600",
    "action": "Addition",
    "name": "Trinzic",
    "ticker": "TZIC",
+   "from": null,
    "filed": "2026-12-30",
    "source": "https://press.spglobal.com/2026-12-30-Trinzic-and-Caris-Life-Sciences-Set-to-Join-S-P-SmallCap-600",
    "firstSeen": "2026-12-31"
@@ -91,6 +110,7 @@
    "action": "Addition",
    "name": "Caris Life Sciences",
    "ticker": "CAI",
+   "from": null,
    "filed": "2026-12-30",
    "source": "https://press.spglobal.com/2026-12-30-Trinzic-and-Caris-Life-Sciences-Set-to-Join-S-P-SmallCap-600",
    "firstSeen": "2026-12-31"
@@ -249,6 +269,16 @@
    "firstSeen": "2026-12-31"
   },
   {
+   "kind": "tender",
+   "cik": "0001273441",
+   "ticker": "GTE",
+   "name": "Gran Tierra Energy Inc.",
+   "filed": "2026-12-18",
+   "source": "https://www.sec.gov/Archives/edgar/data/1273441/000119312526503422/d210275dex99a5b.htm",
+   "date": "2027-01-19",
+   "firstSeen": "2027-01-01"
+  },
+  {
    "kind": "vote",
    "cik": "0001479615",
    "ticker": "SLN",
@@ -326,6 +356,26 @@
    "source": "https://www.sec.gov/Archives/edgar/data/1532286/000121390026133092/ea0315174-02.htm",
    "date": "2027-01-27",
    "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "tender",
+   "cik": "0001923622",
+   "ticker": "PGIM",
+   "name": "PGIM Private Credit Fund",
+   "filed": "2026-12-29",
+   "source": "https://www.sec.gov/Archives/edgar/data/1923622/000119312526511433/f47053d3.htm",
+   "date": "2027-01-28",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "tender",
+   "cik": "0001554625",
+   "ticker": "PRIF-PD",
+   "name": "Priority Income Fund, Inc.",
+   "filed": "2026-12-18",
+   "source": "https://www.sec.gov/Archives/edgar/data/1554625/000155462526000040/exhibit99a1a122026.htm",
+   "date": "2027-01-29",
+   "firstSeen": "2027-01-01"
   },
   {
    "kind": "vote",
@@ -641,6 +691,292 @@
    "source": "https://www.sec.gov/Archives/edgar/data/1973276/000149315226057152/form424b4.htm",
    "date": "2027-06-14",
    "firstSeen": "2026-12-31"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0002148536",
+   "ticker": "",
+   "name": "Motion Holding Company, Inc.",
+   "parent": {
+    "ticker": "GPC",
+    "name": "Genuine Parts Co"
+   },
+   "filed": "2026-12-03",
+   "source": "https://www.sec.gov/Archives/edgar/data/2148536/000162828026076908/exhibit103-form10x12b.htm",
+   "date": "conditional",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0001166691",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "CCZ",
+    "name": "Comcast Corp"
+   },
+   "filed": "2026-06-29",
+   "source": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326009591/dp249094_ex9901.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0000070145",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "NFG",
+    "name": "National Fuel Gas Co"
+   },
+   "filed": "2026-11-04",
+   "source": "https://www.sec.gov/Archives/edgar/data/70145/000119312526447515/d171064d8k.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0000001800",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "ABT",
+    "name": "Abbott Laboratories"
+   },
+   "filed": "2026-10-21",
+   "source": "https://www.sec.gov/Archives/edgar/data/1800/000110465926117587/tm2627971d1_ex99-1.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0002039072",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "DAVI",
+    "name": "Davion Healthcare PLC"
+   },
+   "filed": "2026-12-03",
+   "source": "https://www.sec.gov/Archives/edgar/data/2039072/000168316826009270/davion_6k.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0000908255",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "BWA",
+    "name": "Borgwarner Inc"
+   },
+   "filed": "2026-09-04",
+   "source": "https://www.sec.gov/Archives/edgar/data/908255/000110465926105519/tm2624838d1_8k.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0001840317",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "VEEA",
+    "name": "Veea Inc."
+   },
+   "filed": "2026-12-30",
+   "source": "https://www.sec.gov/Archives/edgar/data/1840317/000121390026134145/ea031662701ex99-1.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0002029976",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "KFII",
+    "name": "K&F Growth Acquisition Corp. II"
+   },
+   "filed": "2026-10-22",
+   "source": "https://www.sec.gov/Archives/edgar/data/2029976/000121390026111512/ea030911301ex99-3.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0001026785",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "HIHO",
+    "name": "Highway Holdings Ltd"
+   },
+   "filed": "2026-11-06",
+   "source": "https://www.sec.gov/Archives/edgar/data/1026785/000121390026116603/ea031119401ex99-1.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0001861622",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "JTAI",
+    "name": "Jet.AI Inc."
+   },
+   "filed": "2026-12-16",
+   "source": "https://www.sec.gov/Archives/edgar/data/1861622/000149315226056968/ex99-1.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0001577552",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "BABA",
+    "name": "Alibaba Group Holding Ltd"
+   },
+   "filed": "2026-11-10",
+   "source": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926124859/tm2629456d1_ex99-1.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0001001807",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "TLK",
+    "name": "Perusahaan Perseroan Persero Pt Telekomunikasi Indonesia Tbk"
+   },
+   "filed": "2026-08-07",
+   "source": "https://www.sec.gov/Archives/edgar/data/1001807/000100180726000058/tmb-20260807x6k.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0001964738",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "SOLV",
+    "name": "Solventum Corp"
+   },
+   "filed": "2026-08-05",
+   "source": "https://www.sec.gov/Archives/edgar/data/1964738/000196473826000043/solv_prxhisseparationannou.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0001769697",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "FNUC",
+    "name": "Frontier Nuclear & Minerals Inc."
+   },
+   "filed": "2026-08-21",
+   "source": "https://www.sec.gov/Archives/edgar/data/1769697/000175392626001587/g085781_ex99-2.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0001341170",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "ESEA",
+    "name": "Euroseas Ltd."
+   },
+   "filed": "2026-10-09",
+   "source": "https://www.sec.gov/Archives/edgar/data/1341170/000117184326006556/esea20260610_6k.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0001478320",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "ADPT",
+    "name": "Adaptive Biotechnologies Corp"
+   },
+   "filed": "2026-06-15",
+   "source": "https://www.sec.gov/Archives/edgar/data/1478320/000119312526271117/d65233dex992.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0000026780",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "DAN",
+    "name": "DANA Inc"
+   },
+   "filed": "2026-11-30",
+   "source": "https://www.sec.gov/Archives/edgar/data/26780/000119312526482014/d192234dex991.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
+  },
+  {
+   "kind": "spinoff",
+   "cik": "0000756894",
+   "ticker": "",
+   "name": "",
+   "parent": {
+    "ticker": "B",
+    "name": "Barrick Mining Corp"
+   },
+   "filed": "2026-12-11",
+   "source": "https://www.sec.gov/Archives/edgar/data/756894/000119312526494641/d166294dex991.htm",
+   "date": "conditional",
+   "plan": true,
+   "doubt": "The filing uses the words of a planned spin-off, but no registration of a new company was found.",
+   "firstSeen": "2027-01-01"
   },
   {
    "kind": "buyback",
@@ -1752,6 +2088,40 @@
    "filed": "2026-12-28"
   }
  ],
+ "failed": {},
+ "quarters": {
+  "found": [],
+  "estimates": [
+   {
+    "quarter": "2027-03",
+    "notice": "2027-03-05",
+    "change": "2027-03-22",
+    "state": "expected",
+    "checked": "2027-01-01"
+   },
+   {
+    "quarter": "2027-06",
+    "notice": "2027-06-04",
+    "change": "2027-06-21",
+    "state": "expected",
+    "checked": "2027-01-01"
+   },
+   {
+    "quarter": "2027-09",
+    "notice": "2027-09-03",
+    "change": "2027-09-20",
+    "state": "expected",
+    "checked": "2027-01-01"
+   },
+   {
+    "quarter": "2027-12",
+    "notice": "2027-12-03",
+    "change": "2027-12-20",
+    "state": "expected",
+    "checked": "2027-01-01"
+   }
+  ]
+ },
  "ciks": {
   "IMC": "0002098395",
   "FOIL": "0002006960",

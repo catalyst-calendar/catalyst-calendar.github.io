@@ -17,6 +17,19 @@ interface FetchedEvent {
   movedOn?: string
   index?: string
   action?: string
+  /** The index that the same notice says the company leaves. Null when it names none. */
+  from?: string | null
+  /** The index that the same notice says a leaving company joins. */
+  to?: string
+  cik?: string
+  parent?: { ticker: string; name: string }
+  distribution?: string
+  trading?: string
+  record?: string
+  whenIssued?: string
+  ratio?: number
+  kept?: number
+  plan?: boolean
 }
 
 /** What a recheck found about one company of a researched event. */
@@ -31,16 +44,33 @@ interface Update {
   date?: string
 }
 
+/** An expected quarterly change of the S&P indexes, counted from a rule and not confirmed by S&P. */
+export interface Quarter {
+  quarter: string
+  notice: string
+  change: string
+  state: string
+  checked?: string
+}
+
 interface Fetched {
+  failed?: Record<string, string>
+  quarters?: { estimates: Quarter[] }
   checkedOn: string
   checks: Record<string, string>
   events: FetchedEvent[]
   updates: Update[]
 }
 
-const { checkedOn, checks, events: allEvents, updates: allUpdates } = fetched as unknown as Fetched
+const { checkedOn, checks, events: allEvents, updates: allUpdates, failed, quarters } = fetched as unknown as Fetched
 
 export const CHECKED_ON: string = checkedOn
+/** The day of a try that got no answer, for each category that has not been checked since. */
+export const FAILED: Record<string, string> = failed ?? {}
+/** Estimates as of the last run. Once the notice day is over, one that was still expected then has not been checked. */
+export const currentQuarters = (estimates: Quarter[], today: string): Quarter[] =>
+  estimates.filter(({ change }) => change >= today).map((quarter) => (quarter.state === 'expected' && today > quarter.notice ? { ...quarter, state: 'not checked' } : quarter))
+export const QUARTERS: Quarter[] = currentQuarters(quarters?.estimates ?? [], new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }))
 /** The day each category was last checked without an error. */
 export const CHECKS: Record<string, string> = checks
 
@@ -95,7 +125,65 @@ const KINDS: Record<string, { source: string; type: CatalystDraft['type']; title
   },
 }
 
+const SIZES = ['S&P 500', 'S&P MidCap 400', 'S&P SmallCap 600']
+
+/** "Aptiv (APTV) moves down: S&P 500 to SmallCap 600", but only when one notice names both indexes. */
+function indexTitle({ name, ticker, action, index = '', from, to }: FetchedEvent): string {
+  const company = `${name} (${ticker})`
+  const [old, next] = action === 'Addition' ? [from, index] : [index, to]
+  if (old && next) {
+    const known = SIZES.includes(old) && SIZES.includes(next)
+    return `${company} moves${known ? (SIZES.indexOf(next) > SIZES.indexOf(old) ? ' down' : ' up') : ''}: ${old} to ${next.replace(/^S&P (?=\D)/, '')}`
+  }
+  if (action !== 'Addition') return `${company} leaves the ${index}`
+  return from === null ? `${company} is new to the ${index}` : `${company} joins the ${index}`
+}
+
+/** A spin-off with every date and term that a filing states clearly. What is missing says so, and is not guessed. */
+function spinoffDraft(event: FetchedEvent): CatalystDraft {
+  const { parent, ratio, kept, doubt } = event
+  const name = event.name.replace(/,? (Inc|Corp|Ltd|plc)\.?$/i, '')
+  const from = parent?.name ?? 'its parent'
+  const called = name ? `${name}${event.ticker ? ` (${event.ticker})` : ''}` : 'a new company'
+  const undated = event.date === 'conditional'
+  const terms = [
+    ['Record date', event.record],
+    ['When-issued trading from', event.whenIssued],
+    ['Distribution', event.distribution],
+    ['First regular trading day', event.trading],
+    ['Ratio', ratio && `1 new share for ${ratio === 1 ? 'each' : `every ${ratio}`} ${parent?.ticker || 'parent'} share${ratio === 1 ? '' : 's'}`],
+    [`${from} keeps`, kept && `about ${kept}%`],
+  ]
+  const missing = terms.slice(0, 5).filter(([, value]) => !value).map(([label]) => String(label).toLowerCase())
+  return {
+    id: `sec-spinoff-${Number(event.cik)}`,
+    date: event.date,
+    type: 'spinoff',
+    title: event.plan ? `${from}${parent ? ` (${parent.ticker})` : ''}: possible spin-off, no date yet` : undated ? `${called}: planned spin-off from ${from}` : `${called} is spun off from ${from}`,
+    companies: [
+      ...(name ? [{ ticker: event.ticker || 'No ticker yet', name: event.name, detail: `New company, spun off from ${from}${parent ? ` (${parent.ticker})` : ''}` }] : []),
+      ...(parent ? [{ ...parent, detail: 'Parent company' }] : []),
+    ],
+    dateStatus: undated ? 'conditional' : doubt ? 'needs checking' : 'confirmed',
+    stance: undated ? 'watch' : 'high-attention',
+    recommendation: 'Read the filing for the terms. The parent usually opens lower on the distribution day by about the value of the new shares.',
+    whyItMatters: 'A new company starts trading. Holders who did not choose it often sell early, and index funds trade it when it joins or leaves an index.',
+    researchNext: ['Debt moved to the new company', 'Index membership of both companies', 'Shares kept by the parent'],
+    sources: [{ label: `Spin-off filing of ${event.filed}`, url: event.source }],
+    notes: [
+      'Found automatically in SEC filings.',
+      ...terms.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}.`),
+      ...(!undated && missing.length ? [`Not read from the filings: ${missing.join(', ')}.`] : []),
+      undated ? (event.plan ? '' : 'The new company is registered with the SEC. No clear date was found yet.') : 'The board can still change or cancel it.',
+      doubt ?? '',
+    ].filter(Boolean).join(' '),
+    isNew: recent(event.firstSeen),
+    ...(recent(event.movedOn) && { movedFrom: event.movedFrom }),
+  }
+}
+
 function draft(event: FetchedEvent): CatalystDraft {
+  if (event.kind === 'spinoff') return spinoffDraft(event)
   const vote = event.kind === 'vote'
   const kind = KINDS[event.kind]
   const sources = [{ label: `${kind ? kind.source : vote ? 'Merger proxy' : 'IPO prospectus'} filed ${event.filed}`, url: event.source }]
@@ -112,10 +200,10 @@ function draft(event: FetchedEvent): CatalystDraft {
     return {
       ...shared,
       type: kind.type,
-      title: event.kind === 'index' ? `${event.name}: ${event.action === 'Addition' ? 'joins' : 'leaves'} the ${event.index}` : `${event.name}: ${kind.title}`,
+      title: event.kind === 'index' ? indexTitle(event) : `${event.name}: ${kind.title}`,
       companies: [{ ticker: event.ticker, name: event.name }],
       dateStatus: event.doubt ? 'needs checking' : event.date === 'conditional' ? 'conditional' : event.kind === 'dividend' ? 'rule' : 'confirmed',
-      stance: 'research-first',
+      stance: event.index === 'S&P 500' ? 'high-attention' : 'research-first',
       recommendation: kind.recommendation,
       whyItMatters: kind.whyItMatters,
       researchNext: kind.researchNext,
@@ -195,7 +283,10 @@ export function fetchedEvents(researched: CatalystDraft[], events: FetchedEvent[
         (['lockup', 'buyback'].includes(event.kind) && known.type === event.kind && has(known, event)) ||
         (['fda', 'dividend', 'index'].includes(event.kind) && known.type === event.kind && known.date === event.date && has(known, event)),
     )
-  return events.filter((event) => !covered(event)).map((event) => {
+  const open = events.filter((event) => !covered(event))
+  // The leaving and the joining of one move on the same day are one event.
+  const isSecondHalf = (event: FetchedEvent) => event.kind === 'index' && !!event.to && open.some((other) => other.kind === 'index' && other.from === event.index && other.ticker === event.ticker && other.date === event.date)
+  return open.filter((event) => !isSecondHalf(event)).map((event) => {
     const fresh = draft(event)
     const twin = event.kind === 'fda' && researched.find((known) => known.type === 'fda' && known.date === event.date)
     return twin ? { ...fresh, notes: `${fresh.notes} It may be the same drug as "${twin.title}" on this day, named by a partner.` } : fresh
