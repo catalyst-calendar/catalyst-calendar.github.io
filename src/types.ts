@@ -9,7 +9,7 @@ export type CatalystType =
   | 'deal'
   | 'conditional'
 
-export type DateStatus = 'confirmed' | 'rule' | 'conditional'
+export type DateStatus = 'confirmed' | 'rule' | 'conditional' | 'needs checking'
 
 export type Stance = 'high-attention' | 'watch' | 'research-first'
 
@@ -37,6 +37,8 @@ export interface CatalystEvent {
   researchNext: string[]
   sources: { label: string; url: string }[]
   notes?: string
+  isNew?: boolean
+  movedFrom?: string
   direction: Direction
   confidence: Confidence
   analysis: string

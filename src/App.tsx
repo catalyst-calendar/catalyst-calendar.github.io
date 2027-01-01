@@ -8,6 +8,7 @@ import {
   monthLabel,
   parseIso,
 } from './lib/calendar'
+import { CHECKED_ON } from './lib/fetched'
 import { loadNotes, loadNotify, loadWatch, saveNotes, saveNotify, saveWatch } from './lib/storage'
 import { TYPE_LABELS, type CatalystEvent, type CatalystType, type Direction } from './types'
 import './App.css'
@@ -22,8 +23,13 @@ function daysInMonth(year: number, month: number) {
   return new Date(year, month + 1, 0).getDate()
 }
 
+function Badge({ event }: { event: CatalystEvent }) {
+  const text = event.movedFrom ? 'Moved' : event.dateStatus === 'needs checking' && event.type === 'deal' ? 'Check date' : event.isNew ? 'New' : ''
+  return text ? <span className="badge">{text}</span> : null
+}
+
 export default function App() {
-  const initial = defaultWindow(new Date('2026-12-30T12:00:00'))
+  const initial = defaultWindow()
   const [start, setStart] = useState(initial.start)
   const [end, setEnd] = useState(initial.end)
   const [cursor, setCursor] = useState(() => startOfMonth(parseIso(initial.start)))
@@ -153,6 +159,9 @@ export default function App() {
             Each event has a buy, sell, or neutral lean from the Dec 30, 2026 research snapshot. These are not
             personalized trade instructions.
           </p>
+          {CHECKED_ON && (
+            <p className="muted">SEC filings last checked {formatLongDate(CHECKED_ON)}. New merger votes and lockup estimates are added every day.</p>
+          )}
         </div>
         <div className="top-actions">
           <button type="button" onClick={regenerate}>
@@ -289,7 +298,9 @@ export default function App() {
                   }}
                 >
                   <span>{formatLongDate(event.date)}</span>
-                  <strong>{event.title}</strong>
+                  <strong>
+                    {event.title} <Badge event={event} />
+                  </strong>
                   <em>
                     {event.direction.toUpperCase()} · {event.companies.map((company) => company.ticker).join(', ')}
                   </em>
@@ -313,6 +324,7 @@ export default function App() {
                   <i className={event.type} />
                   <span>
                     <strong>{event.title}</strong>
+                    <Badge event={event} />
                     <small>
                       {TYPE_LABELS[event.type]}
                       {event.timeEt ? ` · ${event.timeEt} ET` : ''}
@@ -338,6 +350,7 @@ export default function App() {
               <p className="when">
                 {formatLongDate(selected.date)}
                 {selected.timeEt ? ` · ${selected.timeEt} ET` : ''}
+                {selected.movedFrom ? ` · moved from ${formatLongDate(selected.movedFrom)}` : ''}
               </p>
               <button type="button" className={watch.includes(selected.id) ? 'on' : ''} onClick={() => toggleWatch(selected.id)}>
                 {watch.includes(selected.id) ? 'Watching for later research' : 'Save for later research'}
