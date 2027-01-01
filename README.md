@@ -32,7 +32,7 @@ A GitHub job runs every Monday, Wednesday and Friday morning, with a second try 
 | FDA dates | SEC search, openFDA | Goal dates that companies name in their filings | Confirmed, moved or missing in the newest report, and approvals. openFDA has no gene or cell therapies |
 | Dividends | SEC search | Special dividends, by record date | The record date. Many companies announce regular dividends outside the SEC |
 | Buybacks | SEC search | Offers to holders with an end date, and new programs of $1 billion or more | Newer figures and suspended programs |
-| Index changes | S&P Dow Jones Indices news feed | Announced additions and removals | The announced day |
+| Index changes | S&P Dow Jones Indices news feed | Announced additions and removals | The announced day. Only when `npm run update` is run on a computer, because S&P refuses GitHub's servers |
 | OPEC+ meetings | None | By hand | By hand. The OPEC site refuses automatic visitors |
 | Options expirations, quarterly rebalances | Fixed rules, with market holidays | Calculated | Not needed |
 

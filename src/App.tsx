@@ -21,7 +21,7 @@ const CHECK_LINES: [CatalystType, string][] = [
   ['fda', 'Dates that companies name in SEC filings, and approvals in openFDA. Companies that do not file with the SEC are not rechecked.'],
   ['dividend', 'Record dates in SEC filings. Many companies announce regular dividends elsewhere; those say so in their notes.'],
   ['buyback', 'New programs, offers to holders and newer figures, from SEC filings.'],
-  ['index', 'S&P index news. Nasdaq-100 changes are not checked automatically.'],
+  ['index', 'S&P index news, read only when the update is run by hand, because S&P refuses the automatic job. Quarterly rebalance days are calculated. Nasdaq-100 changes are not checked.'],
   ['opec', 'Not checked automatically, because the OPEC site refuses automatic visitors. Last checked by hand on Dec 30, 2026.'],
   ['opex', 'Calculated from a fixed rule.'],
 ]

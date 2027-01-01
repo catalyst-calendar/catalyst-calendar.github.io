@@ -31,7 +31,9 @@ const categories = {
   index: () => findIndexChanges(known, before.events, today),
 }
 // Three at a time, each asking slowly, stays well under the SEC's limit.
-const lanes = [['deal', 'index'], ['fda'], ['lockup', 'dividend', 'buyback']]
+const lanes = [['deal'], ['fda'], ['lockup', 'dividend', 'buyback']]
+// S&P refuses GitHub's servers, so index news is read only when the update is run on a computer.
+if (!process.env.GITHUB_ACTIONS) lanes[0].push('index')
 const { failed, ...after } = await runAll(categories, lanes, before, today)
 writeFileSync(file, `${JSON.stringify({ ...after, ciks }, null, 1)}\n`)
 console.log(`${after.events.length} events, ${after.events.filter((event) => event.firstSeen === today).length} new, ${after.events.filter((event) => event.movedOn === today).length} moved, ${after.updates.length} notes on researched events`)
