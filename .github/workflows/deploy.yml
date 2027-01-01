@@ -53,8 +53,13 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
-      - name: Report a failed update
-        if: steps.update.outcome == 'failure' || steps.update.outputs.failed
+      - name: Report dates that were not updated
+        # Only a warning: the page is published, and it says which dates are older.
+        if: steps.update.outcome == 'success' && steps.update.outputs.failed
         env:
           FAILED: ${{ steps.update.outputs.failed }}
-        run: echo "Not updated - ${FAILED:-all dates}. The page still shows their last good list." && exit 1
+        run: echo "::warning::Not updated - $FAILED. The page still shows their last good list."
+      - name: Report a failed update
+        # GitHub sends an email when this fails.
+        if: steps.update.outcome == 'failure'
+        run: echo "Nothing was updated. The page still shows the last good dates." && exit 1
