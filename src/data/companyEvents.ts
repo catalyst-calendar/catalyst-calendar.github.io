@@ -30,8 +30,8 @@ export const COMPANY_EVENTS: CatalystDraft[] = [
     type: 'dividend',
     title: 'Large / special dividends go ex-dividend',
     companies: [
-      { ticker: 'PGR', name: 'Progressive', detail: 'Large annual/special payout; confirm exact amount on company IR' },
-      { ticker: 'CRCT', name: 'Cricut', detail: 'Special dividend about $0.70' },
+      { ticker: 'PGR', name: 'Progressive', detail: '$10.25 in total: $10.00 annual plus $0.25 quarterly' },
+      { ticker: 'CRCT', name: 'Cricut', detail: '$0.80 in total: $0.70 special plus $0.10 regular' },
     ],
     dateStatus: 'confirmed',
     stance: 'watch',
@@ -39,6 +39,7 @@ export const COMPANY_EVENTS: CatalystDraft[] = [
     whyItMatters: 'On the ex-date the stock typically opens lower by roughly the dividend, all else equal.',
     researchNext: ['Company dividend release', 'Whether the payout is special or recurring'],
     sources: [
+      { label: 'Progressive dividend release', url: 'https://investors.progressive.com/financials/financial-news-releases/news-details/2026/Progressive-Announces-Dividend-Information-And-2027-Annual-Meeting-Record-Date/default.aspx' },
       { label: 'Special dividend list', url: specials },
       { label: 'S&P 500 2027 ex-dates', url: dividends },
     ],
@@ -79,7 +80,7 @@ export const COMPANY_EVENTS: CatalystDraft[] = [
     type: 'dividend',
     title: 'Special and large dividends go ex-dividend',
     companies: [
-      { ticker: 'BKE', name: 'Buckle', detail: 'Special about $2.50' },
+      { ticker: 'BKE', name: 'Buckle', detail: '$2.85 in total: $2.50 special plus $0.35 regular' },
       { ticker: 'FCX', name: 'Freeport-McMoRan', detail: 'Special about $0.075 plus regular' },
       { ticker: 'ABBV', name: 'AbbVie', detail: '$1.82 confirmed' },
       { ticker: 'ABT', name: 'Abbott', detail: '$0.67 confirmed' },
@@ -191,7 +192,7 @@ export const COMPANY_EVENTS: CatalystDraft[] = [
     companies: [{ ticker: 'SCTX', name: 'Scribe Therapeutics' }],
     dateStatus: 'confirmed',
     stance: 'research-first',
-    recommendation: 'Smaller biotech unlock. Research only if you follow the name.',
+    recommendation: 'Large for the company: up to about 9.0M shares, close to half of all shares. Insiders still have volume limits.',
     whyItMatters: 'Standard 180-day IPO lockup.',
     researchNext: ['Prospectus lockup section'],
     sources: [{ label: 'Stackyear lockup calendar', url: lockups }],

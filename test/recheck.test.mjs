@@ -43,6 +43,15 @@ test('a postponed meeting gets its new date from the later filing, and keeps it'
   assert.equal(later.find((one) => one.ticker === 'GPRO').date, '2027-02-18')
 })
 
+test('a court hearing is not taken for the vote', async () => {
+  // The wording of Vista Gold's filings of December 2026.
+  const proxy = doc('VGZ', '2026-12-07', 'DEFM14A', 'The hearing in respect of the Final Order is expected to be held on January 22, 2027.')
+  const [vote] = await findVotes(today, { ask: sec([proxy, doc('VGZ', '2026-12-16', 'DEFA14A', 'The special meeting is to be held on January 19, 2027.')]) })
+  assert.deepEqual([vote.date, vote.doubt], ['2027-01-19', undefined])
+  const [unclear] = await findVotes(today, { ask: sec([proxy]) })
+  assert.deepEqual([unclear.date, !!unclear.doubt], ['2027-01-22', true])
+})
+
 test('a moved meeting without a clear new date is only doubted', async () => {
   const two = [GOPRO[0], doc('GPRO', '2026-12-31', '8-K', 'The special meeting was postponed to February 18, 2027. The vote of holders was postponed to March 4, 2027.')]
   const [vote] = await findVotes(today, { ask: sec(two) })

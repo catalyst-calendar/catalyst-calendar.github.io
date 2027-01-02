@@ -31,7 +31,7 @@ const BY_ID: Record<string, Call> = {
     'MU closed near $698 on Dec 30 after eight straight down sessions, about 35% below the June high. The CHIPS buyback window is open: Micron bought about $19.12B from Dec 9–17 and still had about $52B authorized. The stock trades around 4x expected fiscal 2027 earnings, and HBM supply is described as sold out for 2027. The risk is a memory-cycle peak: DRAM price growth is slowing, NAND is weaker, and export-curb headlines hit the group. Buy lean is for the pullback plus active repurchase support, not a guaranteed bounce. Recheck March fiscal Q2 results and the share count.',
   ),
   'div-special-2027-01-07': N(
-    'PGR and CRCT specials can move the open by roughly the cash amount. That is a mechanical adjustment, not a directional edge. Confirm the declared amounts on company IR before using the date.',
+    'CRCT pays $0.80 in total ($0.70 special plus $0.10 regular) and PGR $10.25 ($10.00 annual plus $0.25 quarterly). The open should be lower by about those amounts. That is a mechanical adjustment, not a directional edge.',
     'high',
   ),
   'div-large-2027-01-06': N(
@@ -43,7 +43,7 @@ const BY_ID: Record<string, Call> = {
     'high',
   ),
   'div-special-2027-01-15': N(
-    'BKE special about $2.50 is the one most likely to show a visible open gap. FCX, ABBV, and ABT are smaller relative to price. Neutral: the date is not a buy or sell by itself.',
+    'BKE pays $2.85 in total ($2.50 special plus $0.35 regular) and is the one most likely to show a visible open gap. FCX, ABBV, and ABT are smaller relative to price. Neutral: the date is not a buy or sell by itself.',
     'high',
   ),
   'div-large-2027-02-12': N(
@@ -68,7 +68,7 @@ const BY_ID: Record<string, Call> = {
     'Second January Anthropic stage, up to about 353–354M shares. Direction depends on how Jan 5 traded. If Jan 5 is absorbed on strong volume, this date is another supply test, not an automatic sell. If Jan 5 sells off hard, wait for that evidence before leaning short.',
   ),
   'lockup-sctx-2027-01-19': N(
-    'SCTX unlock is small: about 500K shares and roughly $6M, about 3% of market cap and under two days of volume. The stock is below the $15 IPO, but the unlock itself is not large enough for a directional sell. Neutral. Confirm Jan 19 vs Jan 20.',
+    'SCTX unlock is large for the company: 8,497,386 shares from before the IPO plus 500,000 that Sanofi bought privately, so up to about 9.0M, or about 48% of the 18.9M shares outstanding after the IPO. Insiders have volume limits, so not all can be sold at once. The stock is below the $15 IPO. Neutral. The company says the lockup expires on January 19, so the first free day may be January 20.',
   ),
   'lockup-jmke-ref-2027-01-25': S(
     'JMKE closed at $18.20 versus a $23 IPO. The 180-day count ends Jan 25, and StockAnalysis lists Jan 26 as the first free day with about 274M shares, roughly 6x the IPO float. Blackstone and the founder are affiliates, so resales still face Rule 144 or registration limits. REF closed at $14.19, below its $15 IPO, with about 45M shares unlocking. Sell lean for the supply overhang, especially REF. JMKE’s affiliate limits make a first-day dump less automatic.',

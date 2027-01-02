@@ -87,6 +87,17 @@ export async function movedMeeting(ask, { cik, filed, date }, today) {
   return { doubt: newest.length ? 'A later filing names more than one new meeting date.' : 'A later filing talks about moving the meeting.', notice: last.source, noticeFiled: last.filed }
 }
 
+const HEARING = ['Final Order is expected to be held on DATE', 'Final Order is scheduled to be held on DATE', 'Final Order will be held on DATE', 'hearing is expected to be held on DATE', 'hearing is scheduled to be held on DATE', 'hearing will be held on DATE', 'hearing to be held on DATE']
+const MEETING = ['meeting on DATE', 'meeting to be held on DATE', 'meeting will be held on DATE', 'be held on DATE']
+
+/** A Canadian deal also needs a court hearing a few days after the vote. When the filing's "held on" date is that hearing, looks for the day of the meeting itself. */
+async function notTheHearing(ask, { cik, filed, date }, today) {
+  if (!(await search(ask, anyOf(HEARING, [date]), 'DEFM14A,DEFM14C', filed, filed, cik)).length) return {}
+  const rows = await namedDates(ask, MEETING, days(add(date, -21), add(date, -1)), `DEFM14A,DEFM14C,${NOTICES}`, filed, today, cik)
+  const named = new Set(rows.map((row) => row.date))
+  return named.size === 1 ? { date: rows[0].date } : { doubt: 'This may be the day of the court hearing and not of the vote.' }
+}
+
 /** Votes on the dates that merger filings name with the words "held on". `before` holds the last list, so a meeting that was moved long ago is not lost. */
 export async function findVotes(today, { ask = askSec, ahead = 75, before = [] } = {}) {
   const votes = new Map()
@@ -107,9 +118,11 @@ export async function findVotes(today, { ask = askSec, ahead = 75, before = [] }
   for (const { cik, ticker, name, filed, source, dates } of votes.values()) {
     // A filing can name an earlier meeting too, so the last date of the upcoming ones counts only when it is alone.
     const upcoming = [...dates].filter((date) => date >= today)
-    const date = upcoming[0] ?? [...dates].at(-1)
+    const first = upcoming[0] ?? [...dates].at(-1)
+    const meeting = await notTheHearing(ask, { cik, filed, date: first }, today)
+    const date = meeting.date ?? first
     const moved = await movedMeeting(ask, { cik, filed, date }, today)
-    const doubt = moved.doubt ?? (!moved.date && upcoming.length > 1 ? 'The filing names more than one meeting date.' : undefined)
+    const doubt = moved.doubt ?? meeting.doubt ?? (!moved.date && upcoming.length > 1 ? 'The filing names more than one meeting date.' : undefined)
     const event = { kind: 'vote', cik, ticker, name, filed, source, date, ...moved, ...(doubt && { doubt }) }
     if (event.date >= today) events.push(event)
   }
