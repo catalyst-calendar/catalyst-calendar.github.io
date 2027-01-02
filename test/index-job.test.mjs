@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { check, due, graft, latestSlot, news, plist } from '../mac/index-job.mjs'
+import { busy, check, doneAt, due, graft, latestSlot, news, plist } from '../mac/index-job.mjs'
 
 const at = (text) => new Date(text)
 const index = (ticker) => ({ kind: 'index', ticker, index: 'S&P 500', action: 'Addition', date: '2027-01-11' })
@@ -23,6 +23,14 @@ test('a missed time is made up once, and one evening has one check', () => {
   assert.equal(due(at('2027-01-11T12:30:00Z'), '2027-01-11T12:00:00Z'), false)
   assert.match(plist(), /StartInterval<\/key><integer>1800/)
   assert.equal(plist().match(/<key>Weekday/g).length, 3)
+})
+
+test('a check that a shutdown cut off is made up, and a busy Mac waits', () => {
+  const state = { done: '2027-01-05T01:00:05Z', result: 'started' }
+  assert.equal(doneAt(state, at('2027-01-05T02:00:00Z')), undefined)
+  assert.equal(doneAt(state, at('2027-01-04T02:00:00Z')), state.done)
+  assert.equal(doneAt({ ...state, result: 'ok' }, at('2027-01-05T02:00:00Z')), state.done)
+  assert.deepEqual([busy(2, 8, 2), busy(9, 8, 1), busy(2, 8, 4)], [false, true, true])
 })
 
 test('only the index part is put on a newer list', () => {

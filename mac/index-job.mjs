@@ -6,7 +6,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { lookup } from 'node:dns/promises'
-import { homedir, tmpdir } from 'node:os'
+import { availableParallelism, homedir, loadavg, tmpdir, uptime } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -37,6 +37,12 @@ export function latestSlot(now) {
 
 /** Every planned time is used once, also when several were missed. */
 export const due = (now, done) => !done || new Date(done) < latestSlot(now)
+
+/** When the last check counts from. One that a shutdown cut off did not count. */
+export const doneAt = ({ done, result }, bootedAt) => (result === 'started' && new Date(done) < bootedAt ? undefined : done)
+
+/** True when the Mac should not start heavy work yet, for example just after it was turned on. Memory pressure 4 is critical. */
+export const busy = (load, cores, pressure) => pressure >= 4 || load > cores
 
 /** Puts our index results on top of a newer list, so that nothing else from that list is lost. */
 export function graft(theirs, ours) {
@@ -122,7 +128,9 @@ export function check(repo, { publish, run = call(repo) }) {
 async function ifDue() {
   const now = new Date()
   const state = read(STATE, {})
-  if (!due(now, state.done)) return
+  if (!due(now, doneAt(state, new Date(now - uptime() * 1000)))) return
+  // The timer looks again in half an hour.
+  if (busy(loadavg()[0], availableParallelism(), Number(quietly('/usr/sbin/sysctl', '-n', 'kern.memorystatus_vm_pressure_level')) || 1)) return
   try {
     await Promise.all([lookup('github.com'), lookup('press.spglobal.com')])
   } catch {
@@ -136,14 +144,16 @@ async function ifDue() {
     const { refused, found, changed } = check(REPO, { publish: true })
     if (refused) failure = 'S&P did not answer. The page says so.'
     else log(`Checked. ${found.length} new changes. ${changed ? 'Published.' : 'Nothing to publish.'}`)
-    if (found.length) notify(`New S&P index changes: ${found.map(({ ticker, action, index }) => `${ticker} ${action === 'Addition' ? 'joins' : 'leaves'} ${index}`).join(', ')}`)
+    const slot = latestSlot(now)
+    const late = now - slot > 15 * 60000 ? `Caught up on the ${slot.toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' })} check. ` : ''
+    if (!refused) notify(`${late}${found.length ? 'New S&P index changes: ' : 'S&P index news checked. Nothing new.'}${found.map(({ ticker, action, index }) => `${ticker} ${action === 'Addition' ? 'joins' : 'leaves'} ${index}`).join(', ')}`)
   } catch (error) {
     failure = `Failed: ${String(error.stderr || error.message).trim().split('\n').slice(-3).join(' ')}`
   }
   const failures = failure ? (state.failures ?? 0) + 1 : 0
   if (failure) log(failure)
   save({ result: failure ?? 'ok', failures })
-  if (failures > 1) notify(`The S&P index check failed ${failures} times in a row. ${failure}`)
+  if (failure) notify(`The S&P index check did not work${failures > 1 ? `, ${failures} times in a row` : ''}. ${failure}`)
 }
 
 /** The settings of the timer. It starts at the planned time, and looks every half hour for a missed one. */

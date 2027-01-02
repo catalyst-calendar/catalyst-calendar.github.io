@@ -58,11 +58,11 @@ node mac/index-job.mjs status
 node mac/index-job.mjs uninstall
 ```
 
-- It runs on Monday, Wednesday and Friday at 20:00 New York time. If the Mac was off, asleep or offline, it runs once when the Mac is back.
+- It runs on Monday, Wednesday and Friday at 20:00 New York time. If the Mac was off, asleep or offline, it runs once when the Mac is back and not too busy.
 - It works in its own copy of the repository in `~/Library/Application Support/catalyst-calendar-index`, with its log.
 - It asks for each S&P page once. If S&P refuses, it stops until the next planned time, and the page says so.
 - It publishes after lint, tests and build pass. The day of the check is on the page, so a good check is usually one small commit. If GitHub's update was faster, it takes that list once and tries again. It never forces a push.
-- A notification appears for a new S&P change, or after two failures in a row.
+- A notification shows the result of each check, and says when it made up for a missed one.
 
 ## What it does
 
